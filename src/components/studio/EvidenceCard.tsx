@@ -108,21 +108,28 @@ export function EvidenceCard({
         : item.verification === "confirmed" && item.verificationNote
           ? item.verificationNote
           : "";
+  // Signed bar cream matches IssueRow / Backlog selected rows. Selected state is square
+  // (radius 0) with a hard 3px inset cream edge and a lighter fill across the whole row.
+  // No grey outline, no border-left, no rounded + stripe (style guard).
+  const signedBarCream = "#c4b8a4";
   return (
     <article
-      className={`min-w-0 rounded-lg p-2.5 shadow-[var(--shadow-border)] ${selected ? "" : "bg-surface"}`}
+      className={
+        selected
+          ? "min-w-0 p-2.5"
+          : "min-w-0 rounded-lg bg-surface p-2.5 shadow-[var(--shadow-border)]"
+      }
       data-evidence-id={item.id}
       data-evidence-severity={item.severity}
       data-evidence-verification={item.verification ?? "reported"}
       data-selected={selected ? "true" : undefined}
       data-testid={selected ? "evidence-row-selected" : undefined}
-      // 3px cream left edge + lighter fill. Inset box-shadow (not border-left) so the
-      // rounded-card + coloured-left-stripe style guard stays clean.
       style={
         selected
           ? {
-              background: "color-mix(in oklab, var(--color-surface) 72%, #c4b8a4)",
-              boxShadow: "inset 3px 0 0 0 #c4b8a4, var(--shadow-border)",
+              borderRadius: 0,
+              background: `color-mix(in oklab, var(--color-surface) 72%, ${signedBarCream})`,
+              boxShadow: `inset 3px 0 0 0 ${signedBarCream}`,
             }
           : undefined
       }
