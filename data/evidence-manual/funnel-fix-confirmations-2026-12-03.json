@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "asOf": "2026-12-03",
+  "note": "Cross-check only. Funnel Fix's 3 Dec 2026 pack confirmed several Evidence Brief Dec 4 items. No Funnel impact rating was given, so those rows stay Unrated unless they already had a Funnel impact. This map does not import Funnel Fix rows as a new source. Already-confirmed WR-FF rows (including E135) are not re-stamped. Row 194 click landing stays unverified.",
+  "confirmed": [
+    {
+      "funnel": "facts-figures-drift",
+      "title": "FDR /facts/ figures confirmed drifted from the dated fact set and CNBC Select release",
+      "evidenceIds": [
+        "E183"
+      ]
+    },
+    {
+      "funnel": "achieve-debt-relief-301",
+      "title": "achieve.com/debt-relief 301s to FDR home; none of the ad claims appear on the landing page",
+      "evidenceIds": [
+        "E198"
+      ]
+    },
+    {
+      "funnel": "fdr-youtube-unlisted",
+      "title": "FDR YouTube channel exists and is unlisted; test name is a naming fact, not a defect claim",
+      "evidenceIds": [
+        "E195"
+      ]
+    },
+    {
+      "funnel": "sitemap-404-and-2hop",
+      "title": "Achieve sitemap 404s plus a 2-hop redirect chain",
+      "evidenceIds": [
+        "E201"
+      ]
+    },
+    {
+      "funnel": "fb-back-button-render",
+      "title": "Apply /fb back button is not trapped",
+      "evidenceIds": [
+        "E190"
+      ]
+    }
+  ],
+  "unverified": [
+    {
+      "funnel": "heloc-5-days-display-404",
+      "title": "Google HELOC 5 days ad display URL 404; click landing unverified",
+      "evidenceIds": [
+        "E194"
+      ],
+      "verificationNote": "unverified: click landing is unverified \u2014 only the display URL is visible, not the click-through final URL"
+    }
+  ]
+}

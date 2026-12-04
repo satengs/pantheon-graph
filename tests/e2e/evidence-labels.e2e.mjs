@@ -33,11 +33,11 @@ describe("guard: evidence labels", () => {
     for (const t of r.tags) assert.match(t, LABEL);
   });
 
-  // Data change pending sign-off: Evidence Brief 2026-11-27 + Funnel Fix Nov 26 pack.
-  // Was 'Evidence 167 · 13 critical' on b95524f (master after #43/#44).
-  test("snapshot: parent reads 'Evidence 174 · 13 critical'", async () => {
+  // Data change pending sign-off: Evidence Brief 2026-12-04 + Funnel Fix Dec 3 pack.
+  // Was 'Evidence 174 · 13 critical' on 79eccca (PR #45 / Nov 27 brief).
+  test("snapshot: parent reads 'Evidence 179 · 13 critical'", async () => {
     const t = await page.evaluate(() => document.querySelector('g[data-node-id^="parent:"] [data-ev-label]')?.getAttribute("data-ev-label"));
-    assert.equal(t, "Evidence 174 · 13 critical");
+    assert.equal(t, "Evidence 179 · 13 critical");
   });
 
   test("collapsed Apply hub shows a critical evidence marker and an off-crawl findings label", async () => {
