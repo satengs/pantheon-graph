@@ -81,8 +81,8 @@ describe("guard: one issue source", () => {
       if (!baseline) baseline = graph.queue;
       else assert.deepEqual(graph.queue, baseline, `queue shifted under ${f}`);
     }
-    assert.equal(baseline?.toVerify, 5);
-    assert.equal(baseline?.unverified, 1);
+    assert.equal(baseline?.toVerify, 4);
+    assert.equal(baseline?.unverified, 2);
   });
 
   test("per-issue severity matches between Issues and Gate", () => {

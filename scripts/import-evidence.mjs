@@ -818,6 +818,9 @@ export function applyOverrides(items, ov = loadOverrides()) {
     if (typeof spec.fix === "string") it.fix = spec.fix;
     if (typeof spec.owner === "string") it.owner = spec.owner;
     if (typeof spec.statusText === "string") it.statusText = spec.statusText;
+    if (typeof spec.status === "string") it.status = spec.status;
+    if (typeof spec.verification === "string") it.verification = spec.verification;
+    if (typeof spec.verificationNote === "string") it.verificationNote = spec.verificationNote;
     if (spec.whySuffix && !(it.why ?? "").includes(spec.whySuffix)) {
       const base = (it.why ?? "").replace(/\s*$/, "");
       const sep = !base ? "" : /[.!?]$/.test(base) ? " " : ". ";
@@ -826,7 +829,10 @@ export function applyOverrides(items, ov = loadOverrides()) {
     if (typeof spec.scope === "string") it.scope = spec.scope;
     // Funnel-confirmed severity stands unless an override records it explicitly
     // (e.g. E133 stays High; the brief P0 is kept as severityBasis).
-    if (spec.severity && SEV_RANK[spec.severity]) it.severity = spec.severity;
+    // Brief P0s stay notes: allow an explicit unrated override so a status-cell P0
+    // does not become Critical on a to-verify / unverified / unconfirmed row.
+    if (spec.severity === "unrated") it.severity = "unrated";
+    else if (spec.severity && SEV_RANK[spec.severity]) it.severity = spec.severity;
     if (typeof spec.severityBasis === "string") it.severityBasis = spec.severityBasis;
     applied.push(it.id);
 

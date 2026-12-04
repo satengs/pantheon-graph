@@ -1,0 +1,93 @@
+{
+  "asOf": "2026-12-04",
+  "note": "Dec 4 Evidence Brief rows 193\u2013207. Dedupe into existing ids; skip peer/measurement/policy context (203\u2013205). Item 1 (row 194) stays a new unverified row. Item 2 (row 193) updates E135: CONFIRMED two hero versions on repeated requests, Dec 4 \u2014 the word contradicted is gone.",
+  "merges": [
+    {
+      "fromRow": "193",
+      "into": [
+        "E135"
+      ],
+      "addUrls": [
+        "https://www.achieve.com/home-equity-loan"
+      ],
+      "title": "/heloc serves two hero versions (5.75% and APRs from 6.10%) on repeated requests, Dec 4",
+      "whySuffix": "Evidence Brief 2026-12-04: Funnel Fix confirmed /heloc serves two hero versions on repeated requests (as low as 5.75% APR, and APRs from 6.10%). The cause has not been determined (A/B test or parallel deployments). /home-equity-loan shows 5.75% every time. Two separate live Meta ads remain active: 1457628736343949 (5.75%) and 1475846561179857 (6.10%). Flagged for Compliance review, not a violation.",
+      "fix": "Publish one rate that holds on /heloc. Loans to say whether the two versions are an A/B test or parallel deployments; re-date after Dec 9. Flagged for Compliance review, not a violation."
+    },
+    {
+      "fromRow": "199",
+      "into": [
+        "E135"
+      ],
+      "whySuffix": "A later Dec 4 Meta batch still has two separate live ads: 1457628736343949 (Borrow up to $700K / 5.75%) and 1475846561179857 (Funds in as few as 5 days / 6.10%). The 5.75% line is also the $700K / 5 days hook; both ads remain active. Flagged for Compliance review, not a violation."
+    },
+    {
+      "fromRow": "196",
+      "into": [
+        "E133"
+      ],
+      "also": [
+        "E134"
+      ],
+      "whySuffix": "Evidence Brief 2026-12-04: last shown date for the earlier creatives is now Dec 1. A new $434 creative, CR12775963452740993025, is also in the set. Display paths including /credit/counseling still 404. Apply + Compliance to reconcile the Google ads against the locked FDR-0-on-Google line; flagged for review, not a violation."
+    },
+    {
+      "fromRow": "200",
+      "into": [
+        "E59",
+        "E131"
+      ],
+      "also": [
+        "E190"
+      ],
+      "whySuffix": "Evidence Brief 2026-12-04: start.FFN /home also creates a leadId on load (campaign=home), the same leadId-on-load pattern as /fb. Counting of never-submitted leadIds stays unverified and needs a BigQuery check."
+    },
+    {
+      "fromRow": "202",
+      "into": [
+        "E183"
+      ],
+      "whySuffix": "Funnel Fix Dec 3 confirmed the /facts/ drift (program length 34 months, average deposit $472, first settlement Over 65% within 3 months, plus a new fees-vary-by-state note). Flagged for Compliance review, not a violation."
+    },
+    {
+      "fromRow": "202",
+      "into": [
+        "E176"
+      ],
+      "whySuffix": "Evidence Brief 2026-12-04: the BBB widget is still lastTimeVerified 2025-10-01, while every other trust marker on the page was re-verified 2026-11-30. The alt text still says A rating versus the A+ badge."
+    },
+    {
+      "fromRow": "202",
+      "into": [
+        "E180",
+        "E181"
+      ],
+      "refsOnly": true
+    },
+    {
+      "fromRow": "206",
+      "into": [
+        "E146"
+      ],
+      "whySuffix": "Evidence Brief 2026-12-04: robots.txt and the AI-crawler question stay unverified; still needs Search Console or Cloudflare access."
+    },
+    {
+      "fromRow": "207",
+      "into": [
+        "E2",
+        "E21",
+        "E152",
+        "E20",
+        "E113",
+        "E138",
+        "MS05"
+      ],
+      "refsOnly": true
+    }
+  ],
+  "skipRows": [
+    "203",
+    "204",
+    "205"
+  ]
+}
