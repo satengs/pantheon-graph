@@ -4,6 +4,7 @@ import type { EvidenceItem, EvRollup } from "@/lib/graph/evidence";
 import { EV_COLOR, EV_LABEL, EV_TAG_FILL, EV_TAG_STROKE } from "@/lib/graph/evidence";
 import { FlagChips, NeutralChip, SourceChips, VerificationChip } from "@/components/studio/StatusChips";
 import { isNewInLatestBrief } from "@/lib/graph/evidence-filter";
+import { onGraphLabel } from "@/lib/graph/evidence-placement";
 import { useStudio } from "@/store/studio";
 
 /**
@@ -249,18 +250,8 @@ export function EvidenceCard({
               </>
             ) : null}
             <dt className="text-subtle">On graph</dt>
-            <dd className="text-subtle" data-evidence-match={item.match.kind}>
-              {item.match.kind === "page"
-                ? item.match.drawn
-                  ? "page node (and its hub + brand roll-ups)"
-                  : "crawl page outside the product hubs → brand roll-up"
-                : item.match.kind === "site-wide"
-                  ? item.flags?.gap
-                    ? `content gap → ${item.match.nodes.length} brand nodes (counted once in the family total)`
-                    : item.flags?.cluster
-                      ? "cluster issue → brand node (pages stay capped)"
-                      : sharedAcrossBrands(item) ?? "site-wide → brand node"
-                  : `unmapped — ${item.match.reason ?? "no graph node"}`}
+            <dd className="text-subtle" data-evidence-match={item.match.kind} data-evidence-nodes={(item.match.nodes ?? []).join(" ")}>
+              {onGraphLabel(item)}
             </dd>
             <dt className="text-subtle">Source</dt>
             <dd className="text-subtle">{item.refs.join(" · ")}</dd>

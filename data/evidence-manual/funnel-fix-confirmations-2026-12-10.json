@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "asOf": "2026-12-10",
+  "note": "Cross-check only. Funnel Fix's 10 Dec 2026 render of /fb confirmed row 210 (no impact rating, so it stays Unrated). Row 218 (Search Console / measurement) is unverified: no access for our brands. Row 194 stays unverified on click landing. This map does not import Funnel Fix rows as a new source.",
+  "confirmed": [
+    {
+      "funnel": "fb-claims-render",
+      "title": "Rendered /fb has none of the Dec 4 Meta batch claims ($25K+, no upfront settlement fees, No program penalty fees)",
+      "evidenceIds": [
+        "E210"
+      ]
+    }
+  ],
+  "unverified": [
+    {
+      "funnel": "search-console-no-access",
+      "title": "Search Console / measurement caveats: no access for our brands",
+      "evidenceIds": [
+        "E218"
+      ],
+      "verificationNote": "unverified: Search Console and GA access is missing for our brands"
+    }
+  ]
+}

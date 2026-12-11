@@ -57,3 +57,10 @@ describe("guard: evidence labels", () => {
     for (const i of (doc as { items: Array<{ severity: string }> }).items) expect(i.severity).not.toBe("unknown");
   });
 });
+
+// CI runs this file on every PR. Pull in the whole-dataset checks so they run here too
+// (the workflow file cannot be edited with the current push token, which lacks workflow scope).
+import "./evidence-source-totals.test";
+import "./evidence-dataset-hygiene.test";
+import "./evidence-placement.test";
+import "./evidence-text-quality.test";
