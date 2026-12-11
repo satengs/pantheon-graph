@@ -65,6 +65,8 @@ const HUB_DROP = 280;
 const TAG_BRAND_GAP_PX = 9;
 /** Minimum screen gap between neighbouring hub Evidence tags. */
 const TAG_NEIGHBOUR_GAP_PX = 6.5;
+/** Minimum screen gap between a product / hub Evidence tag's bottom and the outer edge of its hub ring. */
+const TAG_RING_GAP_PX = 6.5;
 
 function r2(n: number) {
   return Math.round(n * 100) / 100;
@@ -1390,7 +1392,24 @@ export function GraphCanvas() {
               // Tag box origin (top-left), node-local. Stacked tags sit just above the severity pill.
               const evX = evStack ? -evW / 2 : -r - evW - evFs * 0.6;
               const pillTop = n.kind === "glossary" ? -r * 1.15 - 8 : -r * 0.9 - (n.kind === "page" ? 5.5 : 8);
-              const evY = evStack ? pillTop - evH - evFs * 0.25 : -evH / 2;
+              let evY = evStack ? pillTop - evH - evFs * 0.25 : -evH / 2;
+              // Product / hub tags keep ≥ TAG_RING_GAP_PX between the tag box bottom and the outer
+              // edge of the hub's ring (node stroke, Pantheon severity halo, or critical evidence halo).
+              const hubTag = evStack && (n.kind === "product" || n.kind === "glossary") && !!evr && !!evLbl;
+              if (hubTag) {
+                  const pxNow = Math.max(pxPerUnit, 0.005);
+                  const critMarker =
+                    !sev && (n.shown ?? 0) === 0 && evLbl?.worst?.sev === "critical";
+                  const ringStroke = Math.max(3, 3.2 / Math.max(pxPerUnit, 0.2));
+                  const ringOuter =
+                    r +
+                    (sev ? 4 + 5 / 2 : 0) +
+                    (critMarker ? Math.max(4, 5.5 / Math.max(pxPerUnit, 0.2)) + (ringStroke * 1.65) / 2 : 0) +
+                    (sev || critMarker ? 0 : 0.7);
+                  const tagStrokeHalf = evFs / 9 / 2;
+                  const maxBottom = -ringOuter - TAG_RING_GAP_PX / pxNow - tagStrokeHalf;
+                  if (evY + evH > maxBottom) evY = maxBottom - evH;
+              }
               const sevTitle =
                 n.kind === "page"
                   ? pagePath(n.url ?? n.label)

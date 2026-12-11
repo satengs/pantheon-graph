@@ -167,14 +167,14 @@
         ],
         "reason": "FDR sign-up app (start.freedomfinancialnetwork.com) — rolled up to the FDR brand"
       },
-      "fix": "Compliance review once creative IDs are tied; the rendered start.FFN slider shows neither the $15K nor the $25,000 minimum."
+      "fix": "flagged for Compliance review, not a violation. Review once creative IDs are tied; the rendered start.FFN slider shows neither the $15K nor the $25,000 minimum."
     },
     "E176": {
       "owner": "Public",
       "urls": [
         "https://www.freedomdebtrelief.com/"
       ],
-      "fix": "Re-verify the BBB widget and fix the alt text. Compliance review of the FFN card.",
+      "fix": "Re-verify the BBB widget and fix the alt text. The FFN card is flagged for Compliance review, not a violation.",
       "brand": "fdr"
     },
     "E180": {
@@ -218,7 +218,7 @@
       "owner": "Public",
       "title": "FDR home USA Today badge has a null link and names no award source",
       "why": "Funnel Fix's 26 Nov 2026 render of the FDR home found the USA Today trust badge (\"America's Best Customer Service\") has a null link and no page names the award source. That is a different award from USA Today's Nov 11 debt-relief ranking. Flagged for Compliance review.",
-      "fix": "Link the badge to its award source, or remove it. Compliance review before quoting either award.",
+      "fix": "Link the badge to its award source, or remove it. Quoting either award is flagged for Compliance review, not a violation.",
       "urls": [
         "https://www.freedomdebtrelief.com/"
       ],
@@ -545,7 +545,7 @@
       "owner": "Public"
     },
     "E14": {
-      "owner": "Loans"
+      "owner": "Public"
     },
     "E16": {
       "owner": "Public"

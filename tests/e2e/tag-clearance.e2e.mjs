@@ -8,6 +8,7 @@ import { closeAll, coldGraph, sleep } from "./_app.mjs";
 
 const BRAND_GAP = 8;
 const NEIGHBOUR_GAP = 6;
+const RING_GAP = 6;
 
 async function measure(page) {
   return page.evaluate(() => {
@@ -27,7 +28,9 @@ async function measure(page) {
       const tag = box(g.querySelector("[data-ev-label] rect"));
       const hub = box(g.querySelector("circle"));
       if (!tag || !hub || tag.b > hub.t + 1) continue;
-      hubs.push({ id, brand: id.split(":")[1], tag });
+      // Outer edge of the hub ring: topmost circle edge (getBoundingClientRect includes the stroke).
+      const ringTop = Math.min(...[...g.querySelectorAll("circle")].map((c) => c.getBoundingClientRect().top));
+      hubs.push({ id, brand: id.split(":")[1], tag, ringTop });
     }
     return { brands, hubs };
   });
@@ -44,6 +47,10 @@ function check(m, label) {
     const floor = Math.max(b.tag?.b ?? -Infinity, b.circle?.b ?? -Infinity);
     const gap = h.tag.t - floor;
     if (gap < BRAND_GAP - 0.25) problems.push(`${h.id}: ${gap.toFixed(1)}px below brand tag/circle bottom (< ${BRAND_GAP})`);
+  }
+  for (const h of m.hubs) {
+    const gap = h.ringTop - h.tag.b;
+    if (gap < RING_GAP - 0.25) problems.push(`${h.id}: ${gap.toFixed(1)}px between tag bottom and hub ring (< ${RING_GAP})`);
   }
   const row = [...m.hubs].sort((a, b) => a.tag.l - b.tag.l);
   for (let i = 1; i < row.length; i++) {
@@ -77,7 +84,7 @@ describe("guard: evidence tag clearance", () => {
     { width: 1366, height: 768 },
     { width: 1024, height: 768 },
   ]) {
-    test(`hub tags clear brand tags by ≥ ${BRAND_GAP}px and neighbours by ≥ ${NEIGHBOUR_GAP}px at ${vp.width}x${vp.height}`, async () => {
+    test(`hub tags clear brand tags by ≥ ${BRAND_GAP}px, neighbours by ≥ ${NEIGHBOUR_GAP}px and their hub ring by ≥ ${RING_GAP}px at ${vp.width}x${vp.height}`, async () => {
       await page.setViewportSize(vp);
       await sleep(1500);
       const m = await measure(page);

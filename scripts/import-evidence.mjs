@@ -600,7 +600,7 @@ function applyOneMerge(target, src, spec, asOf) {
   if (spec.title) target.title = spec.title;
   if (spec.why) target.why = spec.why;
   if (spec.fix) target.fix = spec.fix;
-  if (spec.whySuffix && !(target.why ?? "").includes(spec.whySuffix)) {
+  if (spec.whySuffix && !whyHasSuffix(target.why, spec.whySuffix)) {
     const base = (target.why ?? "").replace(/\s*$/, "");
     const sep = !base ? "" : /[.!?]$/.test(base) ? " " : ". ";
     target.why = `${base}${sep}${spec.whySuffix}`;
@@ -804,6 +804,26 @@ export function loadOverrides() {
   return JSON.parse(fs.readFileSync(f, "utf8"));
 }
 
+
+/**
+ * True when `why` already carries `suffix`, comparing both sides after the UI text
+ * replacements. A suffix such as D5's ends in "... not a violation if used", which the
+ * cleanup rewrites before the second override pass; a raw includes() then missed it and
+ * appended the paragraph again.
+ */
+export function whyHasSuffix(why, suffix, replacements = loadOverrides().replacements ?? []) {
+  const norm = (t) => applyReplacements(String(t ?? ""), replacements).replace(/\s+/g, " ").trim();
+  const s = norm(suffix);
+  if (!s) return true;
+  if (String(why ?? "").includes(suffix)) return true;
+  return norm(why).includes(s);
+}
+
+/** A sentence never starts with a lowercase "flagged": give it the lead-in "This is". */
+export function leadInSentenceFlags(text) {
+  return String(text).replace(/(^|[.!?]["')\]]?\s+|\n\s*)flagged for Compliance review/g, "$1This is flagged for Compliance review");
+}
+
 /** Apply brand / URL / match / text overrides by id. Runs before matching so a pre-set match is honored, and again after matching so owner (and other text) is not overwritten by the Apply-hub stamp. */
 export function applyOverrides(items, ov = loadOverrides()) {
   const applied = [];
@@ -821,7 +841,7 @@ export function applyOverrides(items, ov = loadOverrides()) {
     if (typeof spec.status === "string") it.status = spec.status;
     if (typeof spec.verification === "string") it.verification = spec.verification;
     if (typeof spec.verificationNote === "string") it.verificationNote = spec.verificationNote;
-    if (spec.whySuffix && !(it.why ?? "").includes(spec.whySuffix)) {
+    if (spec.whySuffix && !whyHasSuffix(it.why, spec.whySuffix)) {
       const base = (it.why ?? "").replace(/\s*$/, "");
       const sep = !base ? "" : /[.!?]$/.test(base) ? " " : ". ";
       it.why = `${base}${sep}${spec.whySuffix}`;
@@ -854,7 +874,7 @@ export function sanitizeUiText(items, replacements) {
   const ov = replacements ?? loadOverrides().replacements ?? [];
   for (const it of items) {
     for (const f of UI_TEXT_FIELDS) {
-      if (typeof it[f] === "string") it[f] = applyReplacements(it[f], ov);
+      if (typeof it[f] === "string") it[f] = leadInSentenceFlags(applyReplacements(it[f], ov));
     }
     if (Array.isArray(it.refs)) it.refs = it.refs.map((r) => applyReplacements(r, ov));
   }

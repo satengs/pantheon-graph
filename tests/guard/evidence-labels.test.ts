@@ -63,3 +63,4 @@ describe("guard: evidence labels", () => {
 import "./evidence-source-totals.test";
 import "./evidence-dataset-hygiene.test";
 import "./evidence-placement.test";
+import "./evidence-text-quality.test";
