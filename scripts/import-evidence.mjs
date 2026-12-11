@@ -1154,6 +1154,10 @@ function main() {
   /* match to graph nodes (honor a pre-set match from a manual pack or override). */
   for (const it of items) matchEvidenceItem(it, crawlKeys);
   applyOverrides(items);
+  // The second override pass can re-introduce text the replacements clean up
+  // (override why/fix strings), so sanitize and assert again afterwards.
+  sanitizeUiText(items);
+  assertCleanUiText(items);
 
   /* screenshots: A = filename quoted in the row, B = 10+ digit ad ID in filename & row,
      C = pack line naming the file also names an own URL / ad ID the row has. */

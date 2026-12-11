@@ -91,3 +91,6 @@ describe("guard: evidence labels", () => {
     assert.deepEqual(await badStrings(page), []);
   });
 });
+
+// CI runs this file on every PR. Load the hub tag clearance checks so they run in the same guard.
+import "./tag-clearance.e2e.mjs";

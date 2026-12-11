@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type PointerEvent as RE } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as RE } from "react";
 import { createPortal } from "react-dom";
 import { ArrowLeft, Maximize2, Minimize2 } from "lucide-react";
 import { GraphClickNote } from "@/components/studio/GraphClickNote";
@@ -54,6 +54,17 @@ const LAYOUTS: { id: GraphLayout; label: string }[] = [
 const DRAG_PX = 14;
 /** Page grid width under a tree hub: 3 × 42px fits inside the 128px hub column. */
 const TREE_PAGE_COLS = 3;
+/**
+ * Hub column pitch and the brand → hub drop, in SVG units. Wider than the old 128 so neighbouring
+ * compact Evidence tags keep ≥ 6px between them, and deeper than the old 160 so hub / product tags
+ * sit ≥ 8px below the brand tag's bottom edge (and below the brand circle) at Fit.
+ */
+const HUB_STEP = 208;
+const HUB_DROP = 280;
+/** Minimum screen gap from a brand tag's bottom edge (and brand circle bottom) to any hub tag top. */
+const TAG_BRAND_GAP_PX = 9;
+/** Minimum screen gap between neighbouring hub Evidence tags. */
+const TAG_NEIGHBOUR_GAP_PX = 6.5;
 
 function r2(n: number) {
   return Math.round(n * 100) / 100;
@@ -116,6 +127,8 @@ function layoutOf(
   nodes: GraphNode[],
   edges: GraphEdge[],
   explode: boolean,
+  step: number = HUB_STEP,
+  drop: number = HUB_DROP,
 ): Map<string, Pt> {
   const pos = new Map<string, Pt>();
   const brands = nodes.filter((n) => n.kind === "brand");
@@ -148,7 +161,7 @@ function layoutOf(
       pos.set(n.id, { x: r2(((i % cols) - (cols - 1) / 2) * 170), y: r2(Math.floor(i / cols) * 120 - 80) });
     });
   } else if (kind === "breadthfirst") {
-    placeBrandsByWidth(brands, hubs, 128, -230, pos);
+    placeBrandsByWidth(brands, hubs, step, -230, pos);
     const byBrand = new Map<string, GraphNode[]>();
     for (const h of hubs) {
       const k = h.brand ?? "fdr";
@@ -157,11 +170,11 @@ function layoutOf(
     for (const [brand, list] of byBrand) {
       const bx = pos.get(`brand:${brand}`)?.x ?? 0;
       list.forEach((h, i) => {
-        pos.set(h.id, { x: r2(bx + (i - (list.length - 1) / 2) * 128), y: -40 });
+        pos.set(h.id, { x: r2(bx + (i - (list.length - 1) / 2) * step), y: -40 });
       });
     }
   } else {
-    placeBrandsByWidth(brands, hubs, 128, -230, pos);
+    placeBrandsByWidth(brands, hubs, step, -230, pos);
     const byBrand = new Map<string, GraphNode[]>();
     for (const h of hubs) {
       const k = h.brand ?? "fdr";
@@ -173,8 +186,8 @@ function layoutOf(
       const gloss = list.filter((h) => h.kind === "glossary" || h.product === "glossary");
       products.forEach((h, i) => {
         pos.set(h.id, {
-          x: r2(origin.x + (i - (products.length - 1) / 2) * 128),
-          y: origin.y + 160,
+          x: r2(origin.x + (i - (products.length - 1) / 2) * step),
+          y: origin.y + drop,
         });
       });
       // Glossary row sits below the deepest product page grid (3 columns) so they never overlap.
@@ -182,7 +195,7 @@ function layoutOf(
         0,
         ...products.map((h) => Math.ceil(pages.filter((pg) => edges.some((e) => e.source === h.id && e.target === pg.id)).length / TREE_PAGE_COLS)),
       );
-      const glossY = rows ? 160 + 62 + rows * 38 + 56 : 300;
+      const glossY = rows ? drop + 62 + rows * 38 + 56 : 300 + (drop - 160);
       gloss.forEach((h, i) => {
         pos.set(h.id, {
           x: r2(origin.x + (i - (gloss.length - 1) / 2) * 80),
@@ -485,9 +498,12 @@ export function GraphCanvas() {
   const familyRules = useFamilyIssues();
   const familyTotals = useMemo(() => severityTotals(familyRules), [familyRules]);
   useEffect(() => setIssueHubs(sevIndex.issueHubs), [sevIndex, setIssueHubs]);
+  // Hub pitch / drop grow past the defaults only when the fitted scale is small (short canvas),
+  // so hub Evidence tags keep ≥ 8px under the brand tag and ≥ 6px between neighbours.
+  const [hubSpace, setHubSpace] = useState({ step: HUB_STEP, drop: HUB_DROP });
   const base = useMemo(
-    () => layoutOf(graphLayout, graph.nodes, graph.edges, explode),
-    [graph.nodes, graph.edges, explode, graphLayout],
+    () => layoutOf(graphLayout, graph.nodes, graph.edges, explode, hubSpace.step, hubSpace.drop),
+    [graph.nodes, graph.edges, explode, graphLayout, hubSpace],
   );
 
   const sevByNode = useMemo(() => {
@@ -694,6 +710,90 @@ export function GraphCanvas() {
     ro.observe(el);
     return () => ro.disconnect();
   }, [vb, zoom, ready]);
+  // Clearance pass (Fit and any zoom, zoom-out included): measure the rendered hub Evidence tags against their brand tag
+  // and circle, and widen the hub pitch / deepen the drop until every hub tag sits at least
+  // TAG_BRAND_GAP_PX below the brand tag bottom (and the brand circle bottom) and neighbouring
+  // hub tags are at least TAG_NEIGHBOUR_GAP_PX apart. Re-runs after each spacing change; converges
+  // in a few passes because a larger layout only shrinks the fitted scale slightly.
+  useLayoutEffect(() => {
+    const svg = svgRef.current;
+    if (!svg || !ready) return;
+    if (graphLayout !== "tree" && graphLayout !== "breadthfirst") return;
+    const sr = svg.getBoundingClientRect();
+    if (!sr.width || !sr.height) return;
+    const scale = Math.min(sr.width / (vb.w / zoom), sr.height / (vb.h / zoom));
+    if (!(scale > 0)) return;
+    type Box = { l: number; r: number; t: number; b: number };
+    const box = (el: Element | null | undefined): Box | null => {
+      if (!el) return null;
+      const b = el.getBoundingClientRect();
+      return b.width || b.height ? { l: b.left, r: b.right, t: b.top, b: b.bottom } : null;
+    };
+    const brands = new Map<string, { tag: Box | null; circle: Box | null }>();
+    for (const g of svg.querySelectorAll('g[data-kind="brand"]')) {
+      const id = g.getAttribute("data-node-id") ?? "";
+      brands.set(id.slice("brand:".length), {
+        tag: box(g.querySelector("[data-ev-label] rect")),
+        circle: box(g.querySelector("circle")),
+      });
+    }
+    let dropNeed = 0; // extra screen px needed below the brand
+    const row: { id: string; box: Box }[] = [];
+    for (const g of svg.querySelectorAll('g[data-kind="product"], g[data-kind="glossary"]')) {
+      const id = g.getAttribute("data-node-id") ?? "";
+      const tag = box(g.querySelector("[data-ev-label] rect"));
+      const hub = box(g.querySelector("circle"));
+      if (!tag || !hub) continue;
+      // Only tags drawn above their hub belong to the hub tag row.
+      if (tag.b > hub.t + 1) continue;
+      row.push({ id, box: tag });
+      const brand = brands.get(id.split(":")[1] ?? "");
+      if (!brand) continue;
+      const floor = Math.max(brand.tag?.b ?? -Infinity, brand.circle?.b ?? -Infinity);
+      if (floor === -Infinity) continue;
+      dropNeed = Math.max(dropNeed, TAG_BRAND_GAP_PX - (tag.t - floor));
+    }
+    row.sort((a, b) => a.box.l - b.box.l);
+    let stepNeed = 0; // extra screen px needed between neighbours
+    for (let i = 1; i < row.length; i++) {
+      const a = row[i - 1]!.box;
+      const b = row[i]!.box;
+      if (a.b <= b.t || b.b <= a.t) continue; // different rows
+      stepNeed = Math.max(stepNeed, TAG_NEIGHBOUR_GAP_PX - (b.l - a.r));
+    }
+    const eps = 0.25;
+    if (dropNeed <= eps && stepNeed <= eps) {
+      // Room to spare: relax back toward the defaults (e.g. after the window grows).
+      const dropSlack = (() => {
+        let m = Infinity;
+        for (const { id, box: tag } of row) {
+          const brand = brands.get(id.split(":")[1] ?? "");
+          if (!brand) continue;
+          const floor = Math.max(brand.tag?.b ?? -Infinity, brand.circle?.b ?? -Infinity);
+          if (floor !== -Infinity) m = Math.min(m, tag.t - floor - TAG_BRAND_GAP_PX);
+        }
+        return m;
+      })();
+      let stepSlack = Infinity;
+      for (let i = 1; i < row.length; i++) {
+        const a = row[i - 1]!.box;
+        const b = row[i]!.box;
+        if (a.b <= b.t || b.b <= a.t) continue;
+        stepSlack = Math.min(stepSlack, b.l - a.r - TAG_NEIGHBOUR_GAP_PX);
+      }
+      const nextDrop = hubSpace.drop > HUB_DROP && dropSlack > 3 ? Math.max(HUB_DROP, hubSpace.drop - (dropSlack - 1) / scale) : hubSpace.drop;
+      const nextStep = hubSpace.step > HUB_STEP && stepSlack > 3 ? Math.max(HUB_STEP, hubSpace.step - (stepSlack - 1) / scale) : hubSpace.step;
+      if (Math.abs(nextDrop - hubSpace.drop) > 0.5 || Math.abs(nextStep - hubSpace.step) > 0.5) {
+        setHubSpace({ step: r2(nextStep), drop: r2(nextDrop) });
+      }
+      return;
+    }
+    // Overshoot slightly so rounding and the scale loss from the bigger layout do not leave it short.
+    const nextDrop = dropNeed > eps ? hubSpace.drop + (dropNeed + 1.5) / scale : hubSpace.drop;
+    const nextStep = stepNeed > eps ? hubSpace.step + (stepNeed + 1.5) / scale : hubSpace.step;
+    setHubSpace({ step: r2(Math.min(nextStep, 4000)), drop: r2(Math.min(nextDrop, 6000)) });
+  }, [ready, zoom, graphLayout, vb, pxPerUnit, hubSpace, showEvidence, sevFilter, graph.nodes]);
+
   /** Page-dot Evidence tags (text ≤ 14 units) appear once that reaches ~9px on screen (about 3 zoom-ins). */
   const pagesLegible = pxPerUnit * 14 >= 9;
 

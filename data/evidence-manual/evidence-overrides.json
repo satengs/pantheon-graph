@@ -29,6 +29,82 @@
     {
       "find": "flagged for review, not a violation",
       "replace": "flagged for Compliance review, not a violation"
+    },
+    {
+      "find": "flagged for Compliance review, not a violation if used",
+      "replace": "flagged for Compliance review, not a violation"
+    },
+    {
+      "find": "Flagged for Compliance review, not a violation",
+      "replace": "flagged for Compliance review, not a violation"
+    },
+    {
+      "find": "Flagged for Compliance review.",
+      "replace": "flagged for Compliance review, not a violation."
+    },
+    {
+      "find": "flagged for Compliance review.",
+      "replace": "flagged for Compliance review, not a violation."
+    },
+    {
+      "find": "Flagged for Compliance review",
+      "replace": "flagged for Compliance review, not a violation"
+    },
+    {
+      "find": "claims flagged for Compliance review.",
+      "replace": "claims flagged for Compliance review, not a violation."
+    },
+    {
+      "find": "Brand-confusion risk, not a violation",
+      "replace": "Brand-confusion risk, flagged for Compliance review, not a violation"
+    },
+    {
+      "find": "brand-confusion risk, not a violation",
+      "replace": "brand-confusion risk, flagged for Compliance review, not a violation"
+    },
+    {
+      "find": "Not a violation call.",
+      "replace": "flagged for Compliance review, not a violation."
+    },
+    {
+      "find": "(Compliance review)",
+      "replace": "(flagged for Compliance review, not a violation)"
+    },
+    {
+      "find": "Compliance review once creative IDs are tied",
+      "replace": "flagged for Compliance review, not a violation once creative IDs are tied"
+    },
+    {
+      "find": "Compliance review of the FFN card.",
+      "replace": "flagged for Compliance review, not a violation of the FFN card."
+    },
+    {
+      "find": "figures. Compliance review.",
+      "replace": "figures. flagged for Compliance review, not a violation."
+    },
+    {
+      "find": "Compliance review before quoting either award.",
+      "replace": "flagged for Compliance review, not a violation before quoting either award."
+    },
+    {
+      "find": "Who owns message match is a PM and Compliance decision.",
+      "replace": "Message match ownership is a Compliance decision."
+    },
+    {
+      "find": "PM and Compliance name the message-match owner.",
+      "replace": "Compliance names the message-match owner."
+    },
+    {
+      "find": "Legal/Compliance decides",
+      "replace": "Compliance decides"
+    },
+    {
+      "find": "flagged for Compliance review",
+      "replace": "flagged for Compliance review, not a violation"
+    },
+    {
+      "find": "flagged for Compliance review, not a violation, not a violation",
+      "replace": "flagged for Compliance review, not a violation"
     }
   ],
   "items": {
@@ -59,11 +135,13 @@
           "brand:bills"
         ],
         "reason": "Shared across FDR, Achieve and Bills; counted once at the parent"
-      }
+      },
+      "owner": "Public + Login + Dashboard"
     },
     "E163": {
       "why": "The /mobile-app-download/ page is indexable but has no App Store or Google Play link in the HTML, and no inlinks from home or /how-it-works/.",
-      "fix": "Add App Store and Google Play links, and add inlinks from home or /how-it-works/."
+      "fix": "Add App Store and Google Play links, and add inlinks from home or /how-it-works/.",
+      "owner": "Dashboard + Public"
     },
     "E170": {
       "fix": "Compliance wording; correct the press-list date and the stray LendingTree sentence.",
@@ -326,7 +404,8 @@
       "whySuffix": "Evidence Brief 2026-12-11: FDR /dashboard 301 → /login → FDR home, and /login 307 → home (Funnel Fix Dec 10; Evidence Brief Dec 11)."
     },
     "E85": {
-      "whySuffix": "Evidence Brief 2026-12-11: achieve.com/dashboard loops through Auth0 (50+ redirects) for a cookieless client only; with cookies it reaches the login page, so this is not confirmed as what real users hit."
+      "whySuffix": "Evidence Brief 2026-12-11: achieve.com/dashboard loops through Auth0 (50+ redirects) for a cookieless client only; with cookies it reaches the login page, so this is not confirmed as what real users hit.",
+      "owner": "Login"
     },
     "E210": {
       "owner": "Apply + Compliance",
@@ -416,6 +495,249 @@
         "https://www.achieve.com/",
         "https://www.achieve.com/debt-relief"
       ]
+    },
+    "E63": {
+      "owner": "Public"
+    },
+    "E95": {
+      "owner": "Loans + Apply"
+    },
+    "E109": {
+      "owner": "Loans"
+    },
+    "E110": {
+      "owner": "Loans"
+    },
+    "E119": {
+      "owner": "Loans"
+    },
+    "E124": {
+      "owner": "Public"
+    },
+    "E8": {
+      "owner": "Public + Apply + Enroll + Loans + Dashboard + Login"
+    },
+    "E1": {
+      "owner": "Public + Apply"
+    },
+    "E2": {
+      "owner": "Public + Apply"
+    },
+    "E3": {
+      "owner": "Enroll"
+    },
+    "E5": {
+      "owner": "Public + Enroll"
+    },
+    "E6": {
+      "owner": "Apply + Loans"
+    },
+    "E7": {
+      "owner": "Apply"
+    },
+    "E10": {
+      "owner": "Public"
+    },
+    "E11": {
+      "owner": "Public"
+    },
+    "E13": {
+      "owner": "Public"
+    },
+    "E14": {
+      "owner": "Loans"
+    },
+    "E16": {
+      "owner": "Public"
+    },
+    "E17": {
+      "owner": "Public"
+    },
+    "E18": {
+      "owner": "Public"
+    },
+    "E19": {
+      "owner": "Public"
+    },
+    "E22": {
+      "owner": "Public"
+    },
+    "E23": {
+      "owner": "Loans"
+    },
+    "E24": {
+      "owner": "Public + Enroll"
+    },
+    "E25": {
+      "owner": "Public + Compliance"
+    },
+    "E26": {
+      "owner": "Public"
+    },
+    "E27": {
+      "owner": "Public"
+    },
+    "E28": {
+      "owner": "Loans"
+    },
+    "E31": {
+      "owner": "Public + Apply"
+    },
+    "E32": {
+      "owner": "Public"
+    },
+    "E33": {
+      "owner": "Public + Apply + Enroll"
+    },
+    "E34": {
+      "owner": "Public"
+    },
+    "E41": {
+      "owner": "Public"
+    },
+    "E48": {
+      "owner": "Enroll"
+    },
+    "E51": {
+      "owner": "Public + Dashboard + Enroll"
+    },
+    "E53": {
+      "owner": "Public + Compliance + Apply"
+    },
+    "E54": {
+      "owner": "Public + Compliance"
+    },
+    "E55": {
+      "owner": "Public"
+    },
+    "E56": {
+      "owner": "Public + Apply"
+    },
+    "E58": {
+      "owner": "Public"
+    },
+    "E60": {
+      "owner": "Loans"
+    },
+    "E61": {
+      "owner": "Public"
+    },
+    "E64": {
+      "owner": "Public"
+    },
+    "E65": {
+      "owner": "Loans + Public"
+    },
+    "E69": {
+      "owner": "Public"
+    },
+    "E71": {
+      "owner": "Public + Apply + Login"
+    },
+    "E75": {
+      "owner": "Public"
+    },
+    "E76": {
+      "owner": "Loans + Public"
+    },
+    "E77": {
+      "owner": "Public + Compliance"
+    },
+    "E80": {
+      "owner": "Apply + Public"
+    },
+    "E82": {
+      "owner": "Public + Enroll + Compliance"
+    },
+    "E83": {
+      "owner": "Public"
+    },
+    "E84": {
+      "owner": "Public + Compliance"
+    },
+    "E89": {
+      "owner": "Public + Apply"
+    },
+    "E91": {
+      "owner": "Public"
+    },
+    "E92": {
+      "owner": "Public"
+    },
+    "E94": {
+      "owner": "Apply + Enroll + Dashboard"
+    },
+    "E101": {
+      "owner": "Loans + Public"
+    },
+    "E104": {
+      "owner": "Public"
+    },
+    "E106": {
+      "owner": "Public"
+    },
+    "E107": {
+      "owner": "Public"
+    },
+    "E112": {
+      "owner": "Public"
+    },
+    "E120": {
+      "owner": "Public + Loans"
+    },
+    "E121": {
+      "owner": "Public + Loans"
+    },
+    "E125": {
+      "owner": "Apply + Enroll + Dashboard"
+    },
+    "E129": {
+      "owner": "Public"
+    },
+    "E130": {
+      "owner": "Public"
+    },
+    "E132": {
+      "owner": "Apply + Loans + Public + Login + Dashboard"
+    },
+    "E136": {
+      "owner": "Loans + Public"
+    },
+    "E142": {
+      "owner": "Public"
+    },
+    "E143": {
+      "owner": "Public"
+    },
+    "E144": {
+      "owner": "Public"
+    },
+    "E145": {
+      "owner": "Public"
+    },
+    "E147": {
+      "owner": "Loans"
+    },
+    "E148": {
+      "owner": "Public"
+    },
+    "E149": {
+      "owner": "Public"
+    },
+    "E150": {
+      "owner": "Public"
+    },
+    "E152": {
+      "owner": "Public + Apply + Login + Dashboard"
+    },
+    "E153": {
+      "owner": "Public + Apply + Login + Dashboard"
+    },
+    "MS02": {
+      "owner": "Loans + Public"
+    },
+    "MS03": {
+      "owner": "Loans"
     }
   }
 }
