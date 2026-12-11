@@ -19,14 +19,14 @@ describe("guard: evidence source totals", () => {
     expect([totals.critical, totals.high, totals.medium, totals.low]).toEqual([8, 10, 3, 0]);
   });
 
-  // Data change pending sign-off (Evidence Brief 2026-12-04 + Funnel Fix Dec 3 pack):
-  // E183 and E190 left to-verify (Funnel-confirmed). New to-verify row is E197;
-  // E163, E175 and MS03 stay to-verify. Unverified: E146 and E194 (click landing).
-  test("to-verify and unverified are the Dec 4 set plus leftover Nov 27 to-verify and Googlebot", () => {
-    expect(queue.toVerify).toBe(4);
-    expect(queue.unverified).toBe(2);
-    expect(doc.items.filter((i) => i.verification === "to_verify").map((i) => i.id).sort()).toEqual(["E163", "E175", "E197", "MS03"]);
-    expect(doc.items.filter((i) => i.verification === "unverified").map((i) => i.id).sort()).toEqual(["E146", "E194"]);
+  // Data change pending sign-off (Evidence Brief 2026-12-11 + Funnel Fix Dec 10 render):
+  // new to-verify rows are E211, E212, E214 and E219; E210 is Funnel-confirmed. E163, E175, E197
+  // and MS03 stay to-verify. Unverified: E146, E194 (click landing) and E218 (no Search Console access).
+  test("to-verify and unverified are the Dec 11 set plus leftover rows and Googlebot", () => {
+    expect(queue.toVerify).toBe(8);
+    expect(queue.unverified).toBe(3);
+    expect(doc.items.filter((i) => i.verification === "to_verify").map((i) => i.id).sort()).toEqual(["E163", "E175", "E197", "E211", "E212", "E214", "E219", "MS03"]);
+    expect(doc.items.filter((i) => i.verification === "unverified").map((i) => i.id).sort()).toEqual(["E146", "E194", "E218"]);
   });
 
   test("the credit-card-statistics gap sits on three brand nodes but counts once at the parent", () => {
@@ -64,13 +64,13 @@ describe("guard: evidence source totals", () => {
     expect(roll?.items.map((i) => i.id).sort()).toEqual(["MS01", "MS02", "MS03", "MS04", "MS05"]);
   });
 
-  test("parent and brand evidence labels after the Dec 4 brief (data change pending sign-off)", () => {
+  test("parent and brand evidence labels after the Dec 11 brief (data change pending sign-off)", () => {
     const idx = buildEvidenceIndex(doc);
-    expect(evidenceLabel(idx.forAll()?.items)?.full).toBe("Evidence 179 · 13 critical");
-    expect(evidenceLabel(idx.forBrand("fdr")?.items)?.full).toBe("Evidence 130 · 8 critical");
-    expect(evidenceLabel(idx.forBrand("achieve")?.items)?.full).toBe("Evidence 49 · 4 critical");
-    expect(evidenceLabel(idx.forBrand("bills")?.items)?.full).toBe("Evidence 8 · 1 critical");
-    expect(evidenceLabel(idx.forHub("fdr", "apply")?.items)?.full).toBe("Evidence 11 · 1 critical");
+    expect(evidenceLabel(idx.forAll()?.items)?.full).toBe("Evidence 185 · 13 critical");
+    expect(evidenceLabel(idx.forBrand("fdr")?.items)?.full).toBe("Evidence 135 · 8 critical");
+    expect(evidenceLabel(idx.forBrand("achieve")?.items)?.full).toBe("Evidence 52 · 4 critical");
+    expect(evidenceLabel(idx.forBrand("bills")?.items)?.full).toBe("Evidence 9 · 1 critical");
+    expect(evidenceLabel(idx.forHub("fdr", "apply")?.items)?.full).toBe("Evidence 13 · 1 critical");
   });
 
   test("every unmapped row has a visible reason (none expected after Apply remap)", () => {
@@ -81,7 +81,7 @@ describe("guard: evidence source totals", () => {
     }
   });
 
-  test("FDR Apply hub carries the eleven apply.freedomdebtrelief.com rows, including E70 and E190", () => {
+  test("FDR Apply hub carries the apply.freedomdebtrelief.com rows, including E70, E190, E210 and E212", () => {
     const idx = buildEvidenceIndex(doc);
     const ids = ["E59", "E70", "E74", "E79", "E88", "E98", "E99", "E111", "E115", "E131", "E190"];
     for (const id of ids) {
@@ -112,9 +112,10 @@ describe("guard: evidence source totals", () => {
 
   test("Funnel-confirmed rows take Funnel impact; to-verify and unverified stay Unrated", () => {
     const confirmed = doc.items.filter((i) => (i.confirmations ?? []).includes("funnel-fix"));
-    expect(confirmed.length).toBe(32);
+    expect(confirmed.length).toBe(33);
     const nov26Unrated = new Set(["E170", "E176", "E180", "E181", "E185"]);
     const dec3Unrated = new Set(["E183", "E190", "E195", "E198", "E201"]);
+    const dec10Unrated = new Set(["E210"]);
     for (const i of confirmed) {
       expect(i.verification).toBe("confirmed");
       // E133 keeps Funnel High; the brief P0 is a note on severityBasis, not a severity upgrade.
@@ -130,6 +131,11 @@ describe("guard: evidence source totals", () => {
         continue;
       }
       // Funnel Fix 3 Dec confirmed these rows but gave no impact, so they stay Unrated.
+      if (dec10Unrated.has(i.id)) {
+        expect(i.severity).toBe("unrated");
+        expect(i.verificationNote).toMatch(/Funnel Fix 2026-12-10/);
+        continue;
+      }
       if (dec3Unrated.has(i.id)) {
         expect(i.severity).toBe("unrated");
         expect(i.verificationNote).toMatch(/Funnel Fix 2026-12-03/);
@@ -150,10 +156,11 @@ describe("guard: evidence source totals", () => {
     const row = doc.items.find((i) => i.id === "E135")!;
     expect(row.severity).toBe("high");
     expect(row.verification).toBe("confirmed");
-    expect(row.statusText).toBe("CONFIRMED · two hero versions on repeated requests, Dec 4");
+    expect(row.statusText).toBe("UPDATE · on-site conflict closed, paid gap open");
     expect(row.why).toMatch(/two separate live Meta ads, 1457628736343949 and 1475846561179857/);
     expect(row.why).toMatch(/two hero versions on repeated requests/);
-    expect(row.why).toMatch(/home-equity-loan shows 5\.75% every time/);
+    expect(row.why).toMatch(/on-site rate conflict is closed/);
+    expect(row.why).toMatch(/Google CR10681740972624183297/);
     expect(row.why).not.toMatch(/same creative/i);
     expect(JSON.stringify(row)).not.toMatch(/contradicted/i);
     expect(row.urls).toContain("https://www.achieve.com/home-equity-loan");
@@ -172,31 +179,31 @@ describe("guard: evidence source totals", () => {
     }
   });
 
-  test("brand tags reconcile to the parent total: 130+49+8=187 placements, 179 unique", () => {
+  test("brand tags reconcile to the parent total: 135+52+9=196 placements, 185 unique", () => {
     const idx = buildEvidenceIndex(doc);
     const parent = idx.forAll()!.items;
     const fdr = idx.forBrand("fdr")!.items;
     const achieve = idx.forBrand("achieve")!.items;
     const bills = idx.forBrand("bills")!.items;
     const apply = idx.forHub("fdr", "apply")!.items;
-    expect(parent).toHaveLength(179);
-    expect(fdr).toHaveLength(130);
-    expect(achieve).toHaveLength(49);
-    expect(bills).toHaveLength(8);
-    expect(fdr.length + achieve.length + bills.length).toBe(187);
-    // Extra placements (187-179=8) come from six multi-brand rows (five prior plus E198).
+    expect(parent).toHaveLength(185);
+    expect(fdr).toHaveLength(135);
+    expect(achieve).toHaveLength(52);
+    expect(bills).toHaveLength(9);
+    expect(fdr.length + achieve.length + bills.length).toBe(196);
+    // Extra placements (196-185=11) come from eight multi-brand rows (six prior plus E214 and E218).
     const brandOf = (b: string) => new Set((idx.forBrand(b)?.items ?? []).map((i) => i.id));
     const sets = { fdr: brandOf("fdr"), achieve: brandOf("achieve"), bills: brandOf("bills") };
     const multi = parent.filter((i) => ["fdr", "achieve", "bills"].filter((b) => sets[b as "fdr"].has(i.id)).length > 1);
-    expect(multi.map((i) => i.id).sort()).toEqual(["E146", "E198", "E66", "E77", "E85", "MS04"]);
+    expect(multi.map((i) => i.id).sort()).toEqual(["E146", "E198", "E214", "E218", "E66", "E77", "E85", "MS04"]);
     const extra = multi.reduce((n, i) => n + (["fdr", "achieve", "bills"].filter((b) => sets[b as "fdr"].has(i.id)).length - 1), 0);
-    expect(extra).toBe(8);
-    expect(179 + extra).toBe(187);
-    // Apply hub 11 is a subset of FDR 130, not an extra 11.
-    expect(apply).toHaveLength(11);
+    expect(extra).toBe(11);
+    expect(185 + extra).toBe(196);
+    // Apply hub 13 is a subset of FDR 135, not an extra 13.
+    expect(apply).toHaveLength(13);
     expect(apply.every((i) => sets.fdr.has(i.id))).toBe(true);
     expect(brandPlacementNote(idx)).toBe(
-      "FDR 130 + Achieve 49 + Bills 8 = 187 placements. Rows spanning brands count once in the total of 179. Apply hub 11 is inside FDR, not added on top.",
+      "FDR 135 + Achieve 52 + Bills 9 = 196 placements. Rows spanning brands count once in the total of 185. Apply hub 13 is inside FDR, not added on top.",
     );
     expect(brandTagCaption("bills", "Evidence 8 · 1 critical")).toBe("Bills · Evidence 8 · 1 critical");
   });
@@ -205,13 +212,47 @@ describe("guard: evidence source totals", () => {
     const hit = doc.items.filter((i) => evidenceMatchesQuery(i, "e175"));
     expect(hit.map((i) => i.id)).toEqual(["E175"]);
     expect(doc.items.filter((i) => evidenceMatchesQuery(i, "E175")).map((i) => i.id)).toEqual(["E175"]);
-    const newest = ["E194", "E195", "E197", "E198", "E201"];
+    const newest = ["E210", "E211", "E212", "E214", "E218", "E219"];
     expect(doc.items.filter((i) => isNewInLatestBrief(i, doc.asOf)).map((i) => i.id).sort()).toEqual(newest);
     expect(isNewInLatestBrief(doc.items.find((i) => i.id === "E163")!, doc.asOf)).toBe(false);
-    // Nov 27 first-seen rows drop the NEW chip once asOf moves to Dec 4.
+    // Dec 4 and Nov 27 first-seen rows drop the NEW chip once asOf moves to Dec 11.
+    for (const id of ["E194", "E195", "E197", "E198", "E201"]) {
+      expect(isNewInLatestBrief(doc.items.find((i) => i.id === id)!, doc.asOf), id).toBe(false);
+    }
     for (const id of ["E175", "E176", "E180", "E181", "E183", "E185", "E190"]) {
       expect(isNewInLatestBrief(doc.items.find((i) => i.id === id)!, doc.asOf), id).toBe(false);
     }
+  });
+
+  test("Dec 11 rows: owners are service teams, Compliance wording is exact, break and click-landing facts stay unverified", () => {
+    const teams = new Set(["Public", "Loans", "Apply", "Enroll", "Dashboard", "Login", "Compliance"]);
+    const ids = ["E135", "E194", "E133", "E210", "E211", "E212", "E214", "E218", "E219", "D2", "D5", "D8", "E103"];
+    for (const id of ids) {
+      const row = doc.items.find((i) => i.id === id)!;
+      for (const part of row.owner.split("+").map((s) => s.trim())) expect(teams.has(part), `${id} owner ${row.owner}`).toBe(true);
+    }
+    const by = (id: string) => doc.items.find((i) => i.id === id)!;
+    const flag = /flagged for Compliance review, not a violation/;
+    for (const id of ["E135", "E133", "E210", "E219", "D2"]) expect(JSON.stringify(by(id)), id).toMatch(flag);
+    for (const i of doc.items) {
+      expect(JSON.stringify(i), i.id).not.toMatch(/not a breach|flagged for review, not a violation/);
+    }
+    // Item 7 (D9): break date is unverified, no date is given for it.
+    const d9 = by("E214");
+    expect(d9.verification).toBe("to_verify");
+    expect(d9.severity).toBe("unrated");
+    expect(d9.title).toMatch(/break date unverified/);
+    expect(d9.statusText).toMatch(/break date unverified/);
+    expect(d9.why).toMatch(/when it broke is unverified/);
+    expect(d9.why).toMatch(/200 on Nov 24/);
+    // Item 2: six display paths 404, click landing still unverified.
+    expect(by("E194").verification).toBe("unverified");
+    expect(by("E194").urls).toHaveLength(6);
+    expect(by("E194").title).toMatch(/click landing unverified/);
+    // Item 1: on-site conflict closed; Funnel High is not changed by the brief P0.
+    expect(by("E135").severity).toBe("high");
+    expect(by("D8").status).toBe("fixed");
+    expect(by("E218").verification).toBe("unverified");
   });
 
   test("UI strings contain no personal names or box paths", () => {

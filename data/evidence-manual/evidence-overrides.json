@@ -17,6 +17,18 @@
     {
       "find": "Alea Hunt",
       "replace": "a co-brand publisher"
+    },
+    {
+      "find": "Dori Johnson",
+      "replace": "an affiliate Meta page"
+    },
+    {
+      "find": "Compliance to reconcile, not a breach",
+      "replace": "Compliance to reconcile; flagged for Compliance review, not a violation"
+    },
+    {
+      "find": "flagged for review, not a violation",
+      "replace": "flagged for Compliance review, not a violation"
     }
   ],
   "items": {
@@ -30,11 +42,12 @@
         "nodes": [
           "brand:fdr"
         ],
-        "reason": "FDR sign-up app (start.freedomfinancialnetwork.com) \u2014 rolled up to the FDR brand"
+        "reason": "FDR sign-up app (start.freedomfinancialnetwork.com) — rolled up to the FDR brand"
       },
-      "whySuffix": "The ads carry FDR's name and land on FDR's sign-up app; they only run on Achieve's advertiser account.",
+      "whySuffix": "Evidence Brief 2026-12-11: FFN Google creatives CR01753369967086010369 and CR12775963452740993025 (\"$438 avg\", \"24-60 Months\"), the FDR-named CR13566617728789250049 and the video on the test-named channel (CR04463728595558203393) were all last shown Dec 8. start.FFN /home is still test + noindex with 0 of the claims; the FDR home still says 24-48. The real FFN final URLs are not yet identified. Google's debt services policy wording vs the live FFN creatives: flagged for Compliance review, not a violation. Transparency still shows 0 for freedomdebtrelief.com and bills.com, which is not \"because of the policy\": NDR shows about 3K under the same policy (rounded counts, not volume or spend).",
       "severity": "high",
-      "severityBasis": "Evidence Brief Nov 20 rated P0; Funnel Fix confirmed High"
+      "severityBasis": "Evidence Brief Nov 20 rated P0; Funnel Fix confirmed High",
+      "owner": "Apply + Compliance"
     },
     "E146": {
       "scope": "Shared across FDR, Achieve and Bills; counted once at the parent",
@@ -58,8 +71,8 @@
       "statusText": "CONFIRMED"
     },
     "E70": {
-      "title": "apply.freedomdebtrelief.com/fbcfos is still a test page; the Meta \u201c$280 per month\u201d claim is missing from the FDR homepage",
-      "why": "/fbcfos is still a test page (APP_ENV test, noindex). The Meta \u201c$280 per month\u201d claim is not on the FDR homepage.",
+      "title": "apply.freedomdebtrelief.com/fbcfos is still a test page; the Meta “$280 per month” claim is missing from the FDR homepage",
+      "why": "/fbcfos is still a test page (APP_ENV test, noindex). The Meta “$280 per month” claim is not on the FDR homepage.",
       "fix": "Take the page out of test, match the landing copy to the ad claims, and capture the lead flow in DevTools. Owner: Apply + Compliance.",
       "owner": "Apply + Compliance"
     },
@@ -74,7 +87,7 @@
         "nodes": [
           "brand:fdr"
         ],
-        "reason": "FDR sign-up app (start.freedomfinancialnetwork.com) \u2014 rolled up to the FDR brand"
+        "reason": "FDR sign-up app (start.freedomfinancialnetwork.com) — rolled up to the FDR brand"
       },
       "fix": "Compliance review once creative IDs are tied; the rendered start.FFN slider shows neither the $15K nor the $25,000 minimum."
     },
@@ -116,12 +129,12 @@
       "owner": "Public + Enroll",
       "brand": "fdr",
       "title": "FDR /facts/ figures drifted from the dated fact set and the CNBC Select release",
-      "why": "NDR vs FDR (Nov 24) found /facts/ changed: program length 39 \u2192 34 months, average deposit $427 \u2192 $472, first settlement within 3 months \"60%+\" \u2192 \"Over 65%\", plus a new \"fees vary by state\" note. The footnote still reads \"as of October 2024\" while the same page says \"as of January 2025\". The CNBC Select release says \">70% within three months\" and \">45% within one month\". Funnel Fix Dec 3 confirmed the /facts/ drift. Settlement-speed figures are flagged for Compliance review, not a violation.",
+      "why": "NDR vs FDR (Nov 24) found /facts/ changed: program length 39 → 34 months, average deposit $427 → $472, first settlement within 3 months \"60%+\" → \"Over 65%\", plus a new \"fees vary by state\" note. The footnote still reads \"as of October 2024\" while the same page says \"as of January 2025\". The CNBC Select release says \">70% within three months\" and \">45% within one month\". Funnel Fix Dec 3 confirmed the /facts/ drift. Settlement-speed figures are flagged for Compliance review, not a violation.",
       "fix": "Publish one dated fact set on /facts/ and in the CNBC Select release figures. Compliance review.",
       "urls": [
         "https://www.freedomdebtrelief.com/facts/"
       ],
-      "statusText": "CONFIRMED \u00b7 Funnel Dec 3"
+      "statusText": "CONFIRMED · Funnel Dec 3"
     },
     "E185": {
       "owner": "Public",
@@ -137,9 +150,9 @@
       "owner": "Apply",
       "brand": "fdr",
       "status": "fixed",
-      "statusText": "CONFIRMED \u00b7 back button not trapped (Funnel Dec 3)",
+      "statusText": "CONFIRMED · back button not trapped (Funnel Dec 3)",
       "title": "Apply /fb back button is not trapped (Funnel Dec 3)",
-      "why": "Funnel Fix's Dec 3 render of apply.freedomdebtrelief.com/fb found the back button is not trapped \u2014 this is not an issue. Row 190 is answered. Google's back-button spam FAQ (Nov 23) was the test prompt.",
+      "why": "Funnel Fix's Dec 3 render of apply.freedomdebtrelief.com/fb found the back button is not trapped — this is not an issue. Row 190 is answered. Google's back-button spam FAQ (Nov 23) was the test prompt.",
       "fix": "No change required; the back button is not trapped.",
       "verification": "confirmed",
       "urls": [
@@ -150,7 +163,7 @@
         "nodes": [
           "hub:fdr:apply"
         ],
-        "reason": "FDR Apply service (apply.freedomdebtrelief.com) \u2014 rolled up to the Apply hub"
+        "reason": "FDR Apply service (apply.freedomdebtrelief.com) — rolled up to the Apply hub"
       }
     },
     "E79": {
@@ -165,7 +178,7 @@
         "nodes": [
           "hub:fdr:apply"
         ],
-        "reason": "FDR Apply service (apply.freedomdebtrelief.com) \u2014 rolled up to the Apply hub"
+        "reason": "FDR Apply service (apply.freedomdebtrelief.com) — rolled up to the Apply hub"
       }
     },
     "E21": {
@@ -186,45 +199,53 @@
     "E135": {
       "owner": "Loans + Compliance",
       "brand": "achieve",
-      "statusText": "CONFIRMED \u00b7 two hero versions on repeated requests, Dec 4",
-      "title": "/heloc serves two hero versions (5.75% and APRs from 6.10%) on repeated requests, Dec 4",
-      "fix": "Publish one rate that holds on /heloc. Loans to say whether the two versions are an A/B test or parallel deployments; re-date after Dec 9. Flagged for Compliance review, not a violation.",
+      "statusText": "UPDATE · on-site conflict closed, paid gap open",
+      "title": "/heloc and /home-equity-loan now say 6.10% only (Dec 9–11); paid creatives still show 5.75%, 5.5% and 6.24% (last shown Dec 9)",
+      "fix": "Loans owner names one dated rate after the Dec 9 hike; paid creatives follow it. Rate claims flagged for Compliance review, not a violation.",
       "urls": [
         "https://www.achieve.com/heloc",
         "https://www.achieve.com/home-equity-loan",
         "https://www.achieve.com/fast/heloc-loans",
         "https://www.achieve.com/"
-      ]
+      ],
+      "whySuffix": "Evidence Brief 2026-12-11: the on-site rate conflict is closed. Ads Watch (Dec 9, 12/12) and Funnel Fix (Dec 10, 47 samples, plain and cache-busted) found /heloc and /home-equity-loan at 6.10% only, and the Evidence Brief re-check (Dec 11) agrees. The page still alternates two hero wordings, but both say 6.10%, so \"two hero versions\" is retired as a rate conflict. The gap is now paid only: Meta 1457628736343949 and 1440126634246833 (5.75%), Meta 1445904700237273 (5.5%), Google CR10681740972624183297 (\"as low as 5.75% APR\") and CR07865769484890406913 (\"6.24% APR Home Equity Loans\", display /fast/heloc-loans). The 5.75% and 6.24% Google ads were last shown Dec 9. Whether they changed after the Fed decision is unverified: a Dec 9 last-shown date cannot separate before from after the announcement. /fast/heloc-loans serves a noindex shell with 0 rates; no rendered check yet. Paid rate differs from page rate; flagged for Compliance review, not a violation."
     },
     "E194": {
       "owner": "Loans",
       "brand": "achieve",
-      "statusText": "HELOC '5 days' ad still running Dec 2; shown address returns 404 (Dec 3); click landing unverified",
-      "title": "HELOC '5 days' ad still running Dec 2; shown address returns 404 (Dec 3); click landing unverified",
-      "why": "The Google ad CR12212506590099537921 ('HELOC App-To-Funding In As Little As 5 Days') was still running Dec 2. The address it shows, achieve.com/fixed-rate/heloc-loans, returns 404 (Dec 3). Click landing is unverified (only the display URL is visible, not the click-through final URL). The page is also noindex. Funnel Fix and the Dec 4 17:53 re-check still saw the 404; that does not confirm where clicks land.",
-      "fix": "Restore the page or pause the ad; confirm the click-through final URL.",
+      "statusText": "404 on all six display paths (Dec 9–11) · click landing unverified",
+      "title": "Six Achieve display paths return 404 + noindex (Dec 9, Dec 10, Dec 11); HELOC '5 days' ad last shown Dec 9; click landing unverified",
+      "why": "All six Achieve display paths return 404 + noindex: /fixed-rate/heloc-loans, /fixed-rate/personal-loans, /cosign/personal-loans, /debt-consol/personal-loans, /personal/loans and /heloc/calculator (Ads Watch Dec 9; Funnel Fix Dec 10; Evidence Brief re-check Dec 11). The HELOC '5 days' ad CR12212506590099537921 ('HELOC App-To-Funding In As Little As 5 Days') was still running Dec 2, its shown address returned 404 on Dec 3, and it was last shown Dec 9. CR02001577097784459265, CR12292956206636466177 and CR16773633765346902017 also show /fixed-rate/heloc-loans. These are display paths: click landing is unverified (no ad click-through; only the display URL is visible, not the click-through final URL).",
+      "fix": "Restore or redirect the paths, or pause the ads; confirm the click-through final URLs.",
       "verification": "unverified",
-      "verificationNote": "unverified: click landing is unverified \u2014 only the display URL is visible, not the click-through final URL",
+      "verificationNote": "unverified: click landing is unverified — only the display URL is visible, not the click-through final URL",
       "severity": "unrated",
       "urls": [
-        "https://www.achieve.com/fixed-rate/heloc-loans"
-      ]
+        "https://www.achieve.com/fixed-rate/heloc-loans",
+        "https://www.achieve.com/fixed-rate/personal-loans",
+        "https://www.achieve.com/cosign/personal-loans",
+        "https://www.achieve.com/debt-consol/personal-loans",
+        "https://www.achieve.com/personal/loans",
+        "https://www.achieve.com/heloc/calculator"
+      ],
+      "severityBasis": "Evidence Brief Dec 11 notes P1 (room lock Dec 9–10; P0 on Dec 4). A note, not a rating: click landing is unverified"
     },
     "E195": {
       "owner": "Apply",
       "brand": "fdr",
-      "statusText": "CONFIRMED \u00b7 unlisted YouTube (Funnel Dec 3)",
+      "statusText": "CONFIRMED · unlisted YouTube (Funnel Dec 3)",
       "title": "YouTube video Hn1ZsZHPM64 (CR04463728595558203393) is unlisted on the @FreedomFinancialNetworktest channel",
-      "why": "Funnel Fix Dec 3 confirmed FFN Google video CR04463728595558203393 (last shown Dec 1) is a 0:30 YouTube embed (video Hn1ZsZHPM64), overlay 'Consolidate $25,000 or More\u2026 Be Debt-Free Faster Than You Think'. The channel handle is @FreedomFinancialNetworktest; the video is unlisted, uploaded 2024-09-03. The test name is a naming fact, not a defect claim. The $25,000 claim is flagged for Compliance review, not a violation.",
+      "why": "Funnel Fix Dec 3 confirmed FFN Google video CR04463728595558203393 (last shown Dec 1) is a 0:30 YouTube embed (video Hn1ZsZHPM64), overlay 'Consolidate $25,000 or More… Be Debt-Free Faster Than You Think'. The channel handle is @FreedomFinancialNetworktest; the video is unlisted, uploaded 2024-09-03. The test name is a naming fact, not a defect claim. The $25,000 claim is flagged for Compliance review, not a violation.",
       "fix": "Owner decides the channel name. The $25,000 claim is flagged for Compliance review, not a violation.",
-      "severity": "unrated"
+      "severity": "unrated",
+      "whySuffix": "Evidence Brief 2026-12-11: last shown Dec 8."
     },
     "E197": {
       "owner": "Apply + Compliance",
       "brand": "fdr",
-      "statusText": "NEW \u00b7 to verify",
+      "statusText": "NEW · to verify",
       "title": "FFN creative CR13566617728789250049 names Freedom Debt Relief, 'No Loans Required' on the FFN host",
-      "why": "Evidence Brief 2026-12-04: FFN creative CR13566617728789250049 (last shown Dec 1) says 'We Don't Judge Credit Scores\u2026 Try Freedom Debt Relief, No Loans Required' on the FFN host. FDR is named in Google ads on the FFN host. Flagged for Compliance review, not a violation.",
+      "why": "Evidence Brief 2026-12-04: FFN creative CR13566617728789250049 (last shown Dec 1) says 'We Don't Judge Credit Scores… Try Freedom Debt Relief, No Loans Required' on the FFN host. FDR is named in Google ads on the FFN host. Flagged for Compliance review, not a violation.",
       "fix": "Land the creative on a claim-matched FDR page. Flagged for Compliance review, not a violation.",
       "severity": "unrated",
       "urls": [
@@ -235,15 +256,16 @@
         "nodes": [
           "brand:fdr"
         ],
-        "reason": "FDR sign-up app (start.freedomfinancialnetwork.com) \u2014 rolled up to the FDR brand"
-      }
+        "reason": "FDR sign-up app (start.freedomfinancialnetwork.com) — rolled up to the FDR brand"
+      },
+      "whySuffix": "Evidence Brief 2026-12-11: last shown Dec 8; the landing is still test + noindex with 0 of the claims. Google policy wording vs this creative: flagged for Compliance review, not a violation."
     },
     "E198": {
       "owner": "Loans + Public",
       "brand": "achieve",
-      "statusText": "CONFIRMED \u00b7 301 to FDR home, no message match (Funnel Dec 3)",
+      "statusText": "CONFIRMED · 301 to FDR home, no message match (Funnel Dec 3)",
       "title": "Achieve Meta 2157138705678016 ('Loan denied? No problem.') 301s from /debt-relief to FDR home, which has 0 'loan denied'",
-      "why": "Funnel Fix Dec 3 confirmed Achieve Personal Loans Meta 2157138705678016 (started Nov 29) lands on achieve.com/debt-relief, which 301s to freedomdebtrelief.com/. FDR home has 0\u00d7 'loan denied'. No message match. The 'denied' hook is flagged for Compliance review, not a violation.",
+      "why": "Funnel Fix Dec 3 confirmed Achieve Personal Loans Meta 2157138705678016 (started Nov 29) lands on achieve.com/debt-relief, which 301s to freedomdebtrelief.com/. FDR home has 0× 'loan denied'. No message match. The 'denied' hook is flagged for Compliance review, not a violation.",
       "fix": "One owner for the handoff, and landing copy that matches the ad. The 'denied' hook is flagged for Compliance review, not a violation.",
       "severity": "unrated",
       "urls": [
@@ -256,15 +278,15 @@
           "brand:achieve",
           "brand:fdr"
         ],
-        "reason": "Achieve-paid /debt-relief 301s onto FDR home \u2014 counted on both brands, once at the parent"
+        "reason": "Achieve-paid /debt-relief 301s onto FDR home — counted on both brands, once at the parent"
       }
     },
     "E201": {
       "owner": "Loans",
       "brand": "achieve",
-      "statusText": "CONFIRMED \u00b7 sitemap 404s and a 2-hop redirect chain (Funnel Dec 3)",
+      "statusText": "CONFIRMED · sitemap 404s and a 2-hop redirect chain (Funnel Dec 3)",
       "title": "/authors/achieve-and-money-group and /tools/debt-payoff-calculator-mxp 404 while still in the sitemap; /learn/resolve-debt is a 2-hop chain",
-      "why": "Funnel Fix Dec 3 sitemap sweep (1,168 URLs) found two 404s still in the sitemap: achieve.com/authors/achieve-and-money-group and achieve.com/tools/debt-payoff-calculator-mxp. /learn/resolve-debt \u2192 /learn/debt-relief \u2192 FDR /l/debt-relief/ is a 2-hop chain with both Achieve URLs in the sitemap.",
+      "why": "Funnel Fix Dec 3 sitemap sweep (1,168 URLs) found two 404s still in the sitemap: achieve.com/authors/achieve-and-money-group and achieve.com/tools/debt-payoff-calculator-mxp. /learn/resolve-debt → /learn/debt-relief → FDR /l/debt-relief/ is a 2-hop chain with both Achieve URLs in the sitemap.",
       "fix": "Remove the 404 URLs from the sitemap and collapse the 2-hop redirect chain.",
       "severity": "unrated",
       "urls": [
@@ -272,6 +294,127 @@
         "https://www.achieve.com/tools/debt-payoff-calculator-mxp",
         "https://www.achieve.com/learn/resolve-debt",
         "https://www.achieve.com/learn/debt-relief"
+      ],
+      "whySuffix": "Evidence Brief 2026-12-11: the end of this chain, FDR /l/debt-relief/, now returns 404 noindex,nofollow (see E214)."
+    },
+    "E103": {
+      "owner": "Public",
+      "statusText": "STILL OPEN · D7 day 43",
+      "whySuffix": "Evidence Brief 2026-12-11: 9 of 10 page-1 items read \"December 5, 2026\" against true dates from Nov 2025 to Nov 18 2026 (D7, day 43)."
+    },
+    "D2": {
+      "owner": "Public + Compliance",
+      "statusText": "STILL OPEN · FAQ wording vs schema (Dec 11)",
+      "whySuffix": "Evidence Brief 2026-12-11 (D2, still open): the FDR home FAQ now says \"debt settlement program\" while its FAQPage schema says \"debt relief program\"; the schema went from 9 to 5 questions (login and consolidation-loan questions dropped). Wording alignment is a Compliance call: flagged for Compliance review, not a violation."
+    },
+    "D8": {
+      "owner": "Public",
+      "status": "fixed",
+      "statusText": "CONFIRMED · CLOSED: old slugs 301 to the new slugs (NDR vs FDR Dec 8)",
+      "fix": "None; closed.",
+      "whySuffix": "Evidence Brief 2026-12-11: closed. The duplicate /learn/ slugs now 301 to the new slugs (NDR vs FDR Dec 8)."
+    },
+    "D5": {
+      "owner": "Public",
+      "whySuffix": "Evidence Brief 2026-12-11: FDR /fees/ is still 404 (Funnel Fix Dec 10; Evidence Brief Dec 11); the fee facts live on /faq/. A USA Today ranking that cites FDR fees is flagged for Compliance review, not a violation if used.",
+      "fix": "Restore /fees/ or redirect it to /faq/."
+    },
+    "E20": {
+      "whySuffix": "Evidence Brief 2026-12-11: my.freedomdebtrelief.com still returns 522 (Funnel Fix Dec 10; Evidence Brief Dec 11)."
+    },
+    "E113": {
+      "whySuffix": "Evidence Brief 2026-12-11: FDR /dashboard 301 → /login → FDR home, and /login 307 → home (Funnel Fix Dec 10; Evidence Brief Dec 11)."
+    },
+    "E85": {
+      "whySuffix": "Evidence Brief 2026-12-11: achieve.com/dashboard loops through Auth0 (50+ redirects) for a cookieless client only; with cookies it reaches the login page, so this is not confirmed as what real users hit."
+    },
+    "E210": {
+      "owner": "Apply + Compliance",
+      "brand": "fdr",
+      "statusText": "NEW · CONFIRMED (Funnel render Dec 10)",
+      "title": "New FDR Meta batch claims \"$25K+\", \"no upfront settlement fees\" and \"No program penalty fees\"; the rendered /fb shows none of them",
+      "why": "FDR Meta batch (Dec 4): \"$25K+ credit card debt… resolve debt for less than what's owed / No loans, no upfront settlement fees\" (1165738526381605, 4543784642602341 and others), \"No program penalty fees\" (2193598464570687) and a family series (1857362875687634) all land on apply.freedomdebtrelief.com/fb. Rendered /fb (Funnel Fix Dec 10, no submit): heading \"Choose your debt amount\", \"24–48 months\"; \"$25K+\" is absent (only the $25,000 slider default) and both fee claims are absent. Still APP_ENV test + noindex. Policy wording vs live creatives: flagged for Compliance review, not a violation.",
+      "fix": "Take /fb out of test with the supported claims, or change the ads. Compliance to reconcile: flagged for Compliance review, not a violation.",
+      "severity": "unrated",
+      "urls": [
+        "https://apply.freedomdebtrelief.com/fb"
+      ]
+    },
+    "E211": {
+      "owner": "Apply",
+      "brand": "fdr",
+      "statusText": "NEW · to verify · affiliate owner unverified",
+      "title": "Affiliate Meta ads show APPLY.FREEDOMDEBTRELIEF.COM but link via trk.applymyrate.com, which returns 403 → /disabled.html",
+      "why": "Ads 1651704899768047 and 1136857529147795 (an affiliate Meta page, Dec 3) carry the FDR disclaimer and show APPLY.FREEDOMDEBTRELIEF.COM, but link through trk.applymyrate.com, which returns 403 → /disabled.html (Funnel Fix Dec 10; Evidence Brief re-check Dec 11: 403). Who owns this affiliate is unverified: it is not identified in any pack. A disabled tracker on the Apply rail is a possible dead click path for that affiliate's traffic, not confirmed.",
+      "fix": "Identify the affiliate owner; confirm the click path.",
+      "severity": "unrated",
+      "urls": [
+        "https://trk.applymyrate.com/"
+      ],
+      "match": {
+        "kind": "site-wide",
+        "nodes": [
+          "brand:fdr"
+        ],
+        "reason": "Affiliate tracker host (trk.applymyrate.com), off our sites — rolled up to the FDR brand"
+      }
+    },
+    "E212": {
+      "owner": "Apply",
+      "brand": "fdr",
+      "statusText": "NEW · to verify · leadId carry-over unverified",
+      "title": "apply.freedomdebtrelief.com/espanol has a Spanish heading but English bullets and button; still test + noindex",
+      "why": "Funnel Fix's Dec 10 render shows a Spanish heading (\"Elija el monto de su deuda\") with English bullets and an English button; the page is still test + noindex. Funnel reported the /fb leadId carried over to campaign=espanol in the same session (n=1); unverified, because there is no saved capture of both URLs. Re-capture Dec 17.",
+      "fix": "Finish the translation; re-capture the leadId carry-over.",
+      "severity": "unrated",
+      "urls": [
+        "https://apply.freedomdebtrelief.com/espanol"
+      ]
+    },
+    "E214": {
+      "owner": "Public + Loans",
+      "brand": "achieve",
+      "statusText": "NEW · to verify · break date unverified",
+      "title": "achieve.com/learn/debt-relief 301s to FDR /l/debt-relief/, which now returns 404 noindex,nofollow (200 on Nov 24; break date unverified)",
+      "why": "https://www.achieve.com/learn/debt-relief 301s to https://www.freedomdebtrelief.com/l/debt-relief/, which now returns 404 noindex,nofollow (NDR vs FDR Dec 8; Evidence Brief re-check Dec 11), server-side on both cache HIT and MISS. The target returned 200 on Nov 24 (NDR vs FDR); when it broke is unverified, so no break date is stated. /learn/resolve-debt 301s to /learn/debt-relief, so that two-hop chain currently ends on a 404. Whether /l/ pages feed Apply is not verified. Noted as P1 in the brief; a note, not a rating.",
+      "fix": "Restore /l/debt-relief/ or repoint the redirects.",
+      "severity": "unrated",
+      "urls": [
+        "https://www.achieve.com/learn/debt-relief",
+        "https://www.freedomdebtrelief.com/l/debt-relief/"
+      ]
+    },
+    "E218": {
+      "owner": "Public",
+      "brand": "fdr",
+      "statusText": "UNVERIFIED · no Search Console access for our brands",
+      "title": "Search Console and measurement caveats for all three brands: Dec 8–9 spam update, Dec 5 branded-query change, reported bot clicks; no access",
+      "why": "Google ran a December spam update Dec 8–9 (about 28 hours, not preannounced); the December core update has not started (status dashboard, Dec 11). Search Console changed branded-query classification from Dec 5; the standing read (non-branded Nov 25–Dec 1 vs Nov 3–9, Oct 20–26 check) is before Dec 5 on both sides, so it stays valid, but splits should not be compared across Dec 5; use totals. Bots reportedly inflate Search Console clicks since about Oct 31 (one vendor, directional); that overlaps both windows, so cross-check against GA/BigQuery sessions. Search Console AI data is now in the API (Dec 9) and in GA (Dec 10). Access is still missing, so all of this is unverified for our brands.",
+      "fix": "Get Search Console access; use pre-Dec 5 periods; cross-check against sessions.",
+      "severity": "unrated",
+      "urls": [],
+      "match": {
+        "kind": "site-wide",
+        "nodes": [
+          "brand:fdr",
+          "brand:achieve",
+          "brand:bills"
+        ],
+        "reason": "Shared across FDR, Achieve and Bills; counted once at the parent"
+      },
+      "scope": "Shared across FDR, Achieve and Bills; counted once at the parent"
+    },
+    "E219": {
+      "owner": "Loans + Public",
+      "brand": "achieve",
+      "statusText": "NEW · to verify · extends E198",
+      "title": "Achieve ads use settlement-style wording (\"Resolution Products\", \"debt resolution\") while achieve.com/debt-relief still 301s to the FDR home",
+      "why": "Google CR15204310087561641985 \"Achieve™ Resolution Products – 1 Low Monthly Program Payment\" (display achieve.com/, last shown Dec 9), CR00746919534606155777 \"Resolution – Reduce Debt\" (display /cosign/personal-loans, a 404 path) and Meta 2107185343271361 \"Loans & debt resolution\". \"debt resolution\" appears 4× on achieve.com/ and on the FDR home, so there is a term match; achieve.com/debt-relief still 301s to the FDR home. Settlement-style wording flagged for Compliance review, not a violation. Who owns message match is a PM and Compliance decision.",
+      "fix": "PM and Compliance name the message-match owner. Settlement-style wording flagged for Compliance review, not a violation.",
+      "severity": "unrated",
+      "urls": [
+        "https://www.achieve.com/",
+        "https://www.achieve.com/debt-relief"
       ]
     }
   }
