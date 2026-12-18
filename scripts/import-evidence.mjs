@@ -705,7 +705,7 @@ export function markNewRowsToVerify(items, asOf, since = TO_VERIFY_SINCE) {
     if (!born || (born !== asOf && born < since)) continue;
     if (it.verification === "confirmed" || it.verification === "unverified") continue;
     it.verification = "to_verify";
-    it.verificationNote = it.verificationNote ?? `To verify — first reported in Evidence Brief ${asOf}`;
+    it.verificationNote = it.verificationNote ?? `To verify — first reported in Evidence Brief ${born}`;
     if (it.verification !== "confirmed") {
       it.severity = "unrated";
       it.severityBasis = it.severityBasis && /P0|impact/i.test(it.severityBasis)

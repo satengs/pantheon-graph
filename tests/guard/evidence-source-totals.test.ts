@@ -260,6 +260,35 @@ describe("guard: evidence source totals", () => {
     expect(by("E218").verification).toBe("unverified");
   });
 
+  test("to-verify notes name each row's own first-reported brief date, not the latest asOf", () => {
+    const want: Record<string, string> = {
+      E163: "2026-11-20",
+      E175: "2026-11-27",
+      E197: "2026-12-04",
+      E211: "2026-12-11",
+      E212: "2026-12-11",
+      E219: "2026-12-11",
+    };
+    for (const [id, date] of Object.entries(want)) {
+      const row = doc.items.find((i) => i.id === id)!;
+      expect(row.verification, id).toBe("to_verify");
+      expect(row.firstSeen, id).toBe(date);
+      expect(row.verificationNote, id).toBe(`To verify — first reported in Evidence Brief ${date}`);
+    }
+    for (const row of doc.items.filter((i) => i.verification === "to_verify" && i.verificationNote?.startsWith("To verify — first reported"))) {
+      expect(row.verificationNote, row.id).toBe(`To verify — first reported in Evidence Brief ${row.firstSeen}`);
+    }
+  });
+
+  test("E133 keeps its Dec 11 paragraph before the Dec 18 update, with exact Compliance wording", () => {
+    const row = doc.items.find((i) => i.id === "E133")!;
+    const d11 = row.why.indexOf("Evidence Brief 2026-12-11: FFN Google creatives");
+    const d18 = row.why.indexOf("Evidence Brief 2026-12-18:");
+    expect(d11).toBeGreaterThan(-1);
+    expect(d18).toBeGreaterThan(d11);
+    expect(row.why).not.toMatch(/reconcile/);
+  });
+
   test("UI strings contain no personal names or box paths", () => {
     const leak = /Satenik|Alea Hunt|\/workspace\//;
     for (const i of doc.items) {

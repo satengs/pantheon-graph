@@ -6887,7 +6887,7 @@
       "daysOpen": 35,
       "severity": "high",
       "severityBasis": "Evidence Brief Nov 20 rated P0; Funnel Fix confirmed High",
-      "why": "CR08208089467987165185, CR03493627218628706305, CR07212080985767149569) → start.freedomfinancialnetwork.com/home. Funnel + EB re-curl: 200, noindex, APP_ENV test, production API (fdr-cx-acquisition.prd.fdrgcp.com) and prod Tealium, footer \"Freedom Financial Network, LLC\"; 0 of 5 ad claims in HTML; display paths 404 (display ≠ final URL, so not a defect claim). H-A ONLINE ↔ company link not confirmed on the page. Foresight: Google 15189135 wording (US debt services: §111 non-profit + certified only) vs live FFN creatives → policy wording vs live creatives is flagged for Compliance review, not a violation; Transparency does not show Google's classification or the account's certification, and several cards are credit counseling/consolidation worded (Ads Watch). Paid demand builds 0 equity on freedomdebtrelief.com. Evidence Brief 2026-11-20: FFN Google cards ($434 Avg. Payment; last shown Nov 17) still land on a noindex APP_ENV test host with 0 of the claims in served HTML. Evidence Brief 2026-11-27: FFN Google creatives CR01753369967086010369 and CR09261306777150947329 (\"$438 avg\", \"Debt Free in 24-60 Months\"; last shown Nov 24) still land on a noindex APP_ENV test host. The rendered page shows none of those claims; its only \"24 to 60 months\" is the Achieve personal-loan footer disclosure. Display paths /debt/consolidation and /debt/help still 404. Evidence Brief 2026-12-04: last shown date for the earlier creatives is now Dec 1. A new $434 creative, CR12775963452740993025, is also in the set. Display paths including /credit/counseling still 404. Apply + Compliance check the Google ads against the locked FDR-0-on-Google line. This is flagged for Compliance review, not a violation. Evidence Brief 2026-12-18: the FFN $438 / 24–60 creatives, the FDR-named FFN creatives and the \"…test\" YouTube creative CR04463728595558203393 were still serving Dec 16, and start.freedomfinancialnetwork.com/home remains test + noindex (live re-check Dec 18). Policy wording vs live creatives is flagged for Compliance review, not a violation.",
+      "why": "CR08208089467987165185, CR03493627218628706305, CR07212080985767149569) → start.freedomfinancialnetwork.com/home. Funnel + EB re-curl: 200, noindex, APP_ENV test, production API (fdr-cx-acquisition.prd.fdrgcp.com) and prod Tealium, footer \"Freedom Financial Network, LLC\"; 0 of 5 ad claims in HTML; display paths 404 (display ≠ final URL, so not a defect claim). H-A ONLINE ↔ company link not confirmed on the page. Foresight: Google 15189135 wording (US debt services: §111 non-profit + certified only) vs live FFN creatives → policy wording vs live creatives is flagged for Compliance review, not a violation; Transparency does not show Google's classification or the account's certification, and several cards are credit counseling/consolidation worded (Ads Watch). Paid demand builds 0 equity on freedomdebtrelief.com. Evidence Brief 2026-11-20: FFN Google cards ($434 Avg. Payment; last shown Nov 17) still land on a noindex APP_ENV test host with 0 of the claims in served HTML. Evidence Brief 2026-11-27: FFN Google creatives CR01753369967086010369 and CR09261306777150947329 (\"$438 avg\", \"Debt Free in 24-60 Months\"; last shown Nov 24) still land on a noindex APP_ENV test host. The rendered page shows none of those claims; its only \"24 to 60 months\" is the Achieve personal-loan footer disclosure. Display paths /debt/consolidation and /debt/help still 404. Evidence Brief 2026-12-04: last shown date for the earlier creatives is now Dec 1. A new $434 creative, CR12775963452740993025, is also in the set. Display paths including /credit/counseling still 404. Apply + Compliance check the Google ads against the locked FDR-0-on-Google line. This is flagged for Compliance review, not a violation. Evidence Brief 2026-12-11: FFN Google creatives CR01753369967086010369 and CR12775963452740993025 (\"$438 avg\", \"24-60 Months\"), the FDR-named CR13566617728789250049 and the video on the test-named channel (CR04463728595558203393) were all last shown Dec 8. start.FFN /home is still test + noindex with 0 of the claims; the FDR home still says 24-48. The real FFN final URLs are not yet identified. Google's debt services policy wording vs the live FFN creatives: flagged for Compliance review, not a violation. Transparency still shows 0 for freedomdebtrelief.com and bills.com, which is not \"because of the policy\": NDR shows about 3K under the same policy (rounded counts, not volume or spend). Evidence Brief 2026-12-18: the FFN $438 / 24–60 creatives, the FDR-named FFN creatives and the \"…test\" YouTube creative CR04463728595558203393 were still serving Dec 16, and start.freedomfinancialnetwork.com/home remains test + noindex (live re-check Dec 18). Policy wording vs live creatives is flagged for Compliance review, not a violation.",
       "fix": "owner named; out of test; support or drop claims; Compliance policy read before any scale",
       "firstReport": "",
       "links": [],
@@ -6976,7 +6976,7 @@
       "daysOpen": 35,
       "severity": "high",
       "severityBasis": "Funnel Fix 2026-11-12 (WR-FF-05) impact: high",
-      "why": "1457628736343949 (Achieve Loans, Nov 5) → get-started?section=achieve-hl, noindex shell, 0 rates. /heloc 6.10% and 0 real 5.75 (EB). Google top HELOC card CR16682374652428812289 (last shown Nov 11) is 6.10% \"5 days\". Evidence Brief 2026-11-20: /heloc hero 'as low as 5.75% APR' is back next to disclosure 6.10%–15.17%; '5 days' vs '10-12 business days' on the same page. Evidence Brief 2026-11-27: the /heloc hero \"as low as 5.75% APR\" is still live next to disclosure 6.10%–15.17%. The 5.75% and 6.10% rates come from two separate live Meta ads, 1457628736343949 and 1475846561179857. Speed lines still conflict (5 days vs under 2 weeks vs 10-12 business days). Re-date the week of Dec 9. Evidence Brief 2026-12-04: Funnel Fix confirmed /heloc serves two hero versions on repeated requests (as low as 5.75% APR, and APRs from 6.10%). The cause has not been determined (A/B test or parallel deployments). /home-equity-loan shows 5.75% every time. Two separate live Meta ads remain active: 1457628736343949 (5.75%) and 1475846561179857 (6.10%). This is flagged for Compliance review, not a violation. A later Dec 4 Meta batch still has two separate live ads: 1457628736343949 (Borrow up to $700K / 5.75%) and 1475846561179857 (Funds in as few as 5 days / 6.10%). The 5.75% line is also the $700K / 5 days hook; both ads remain active. This is flagged for Compliance review, not a violation. Evidence Brief 2026-12-11: the on-site rate conflict is closed. Ads Watch (Dec 9, 12/12) and Funnel Fix (Dec 10, 47 samples, plain and cache-busted) found /heloc and /home-equity-loan at 6.10% only, and the Evidence Brief re-check (Dec 11) agrees. The page still alternates two hero wordings, but both say 6.10%, so \"two hero versions\" is retired as a rate conflict. The gap is now paid only: Meta 1457628736343949 and 1440126634246833 (5.75%), Meta 1445904700237273 (5.5%), Google CR10681740972624183297 (\"as low as 5.75% APR\") and CR07865769484890406913 (\"6.24% APR Home Equity Loans\", display /fast/heloc-loans). The 5.75% and 6.24% Google ads were last shown Dec 9. Whether they changed after the Fed decision is unverified: a Dec 9 last-shown date cannot separate before from after the announcement. /fast/heloc-loans serves a noindex shell with 0 rates; no rendered check yet. Paid rate differs from page rate; flagged for Compliance review, not a violation. Evidence Brief 2026-12-18: the post-Fed paid-vs-page rate gap is confirmed. /heloc and /home-equity-loan show 6.10% only (24/24 samples, Funnel Fix Dec 17; live re-check Dec 18), while Google CR10681740972624183297, CR11989378237298900993 and CR17912780115834568705 (5.75%, last shown Dec 16), Google CR07865769484890406913 (6.24%, Dec 15) and Meta 1457628736343949, 1440126634246833 (5.75%) and 1445904700237273 (5.5%) remain unchanged and serving. Bankrate's HELOC average rose to 8.00% on Dec 16. This is flagged for Compliance review, not a violation. Separately, the rendered /fast/heloc-loans, the display path of the 6.24% Google ad, redirects client-side to a direct-mail page that asks for a 9-digit offer code (Funnel Fix Dec 17; seen Dec 17 and Dec 18). Whether paid clicks land on that offer-code wall is unverified.",
+      "why": "1457628736343949 (Achieve Loans, Nov 5) → get-started?section=achieve-hl, noindex shell, 0 rates. /heloc 6.10% and 0 real 5.75 (EB). Google top HELOC card CR16682374652428812289 (last shown Nov 11) is 6.10% \"5 days\". Evidence Brief 2026-11-20: /heloc hero 'as low as 5.75% APR' is back next to disclosure 6.10%–15.17%; '5 days' vs '10-12 business days' on the same page. Evidence Brief 2026-11-27: the /heloc hero \"as low as 5.75% APR\" is still live next to disclosure 6.10%–15.17%. The 5.75% and 6.10% rates come from two separate live Meta ads, 1457628736343949 and 1475846561179857. Speed lines still conflict (5 days vs under 2 weeks vs 10-12 business days). Re-date the week of Dec 9. Evidence Brief 2026-12-04: Funnel Fix confirmed /heloc serves two hero versions on repeated requests (as low as 5.75% APR, and APRs from 6.10%). The cause has not been determined (A/B test or parallel deployments). /home-equity-loan shows 5.75% every time. Two separate live Meta ads remain active: 1457628736343949 (5.75%) and 1475846561179857 (6.10%). This is flagged for Compliance review, not a violation. A later Dec 4 Meta batch still has two separate live ads: 1457628736343949 (Borrow up to $700K / 5.75%) and 1475846561179857 (Funds in as few as 5 days / 6.10%). The 5.75% line is also the $700K / 5 days hook; both ads remain active. This is flagged for Compliance review, not a violation. Evidence Brief 2026-12-11: the on-site rate conflict is closed. Ads Watch (Dec 9, 12/12) and Funnel Fix (Dec 10, 47 samples, plain and cache-busted) found /heloc and /home-equity-loan at 6.10% only, and the Evidence Brief re-check (Dec 11) agrees. The page still alternates two hero wordings, but both say 6.10%, so \"two hero versions\" is retired as a rate conflict. The gap is now paid only: Meta 1457628736343949 and 1440126634246833 (5.75%), Meta 1445904700237273 (5.5%), Google CR10681740972624183297 (\"as low as 5.75% APR\") and CR07865769484890406913 (\"6.24% APR Home Equity Loans\", display /fast/heloc-loans). The 5.75% and 6.24% Google ads were last shown Dec 9. Whether they changed after the Fed decision is unverified: a Dec 9 last-shown date cannot separate before from after the announcement. /fast/heloc-loans served a noindex shell with 0 rates; there was no rendered check yet as of Dec 11. Paid rate differs from page rate; flagged for Compliance review, not a violation. Evidence Brief 2026-12-18: the post-Fed paid-vs-page rate gap is confirmed. /heloc and /home-equity-loan show 6.10% only (24/24 samples, Funnel Fix Dec 17; live re-check Dec 18), while Google CR10681740972624183297, CR11989378237298900993 and CR17912780115834568705 (5.75%, last shown Dec 16), Google CR07865769484890406913 (6.24%, Dec 15) and Meta 1457628736343949, 1440126634246833 (5.75%) and 1445904700237273 (5.5%) remain unchanged and serving. Bankrate's HELOC average rose to 8.00% on Dec 16. This is flagged for Compliance review, not a violation. Separately, the rendered /fast/heloc-loans, the display path of the 6.24% Google ad, redirects client-side to a direct-mail page that asks for a 9-digit offer code (Funnel Fix Dec 17; seen Dec 17 and Dec 18). Whether paid clicks land on that offer-code wall is unverified.",
       "fix": "Lock one dated HELOC rate and sync all creatives. Confirm paid click routing for /fast/heloc-loans and separate the direct-mail-only offer-code flow if needed. Rate claims flagged for Compliance review, not a violation.",
       "firstReport": "",
       "links": [],
@@ -7945,7 +7945,7 @@
       "confirmations": [],
       "verification": "to_verify",
       "flags": {},
-      "verificationNote": "To verify — first reported in Evidence Brief 2026-12-18",
+      "verificationNote": "To verify — first reported in Evidence Brief 2026-11-20",
       "match": {
         "kind": "site-wide",
         "nodes": [
@@ -8034,7 +8034,7 @@
         ],
         "reason": "FDR sign-up app (start.freedomfinancialnetwork.com) — rolled up to the FDR brand"
       },
-      "verificationNote": "To verify — first reported in Evidence Brief 2026-12-18",
+      "verificationNote": "To verify — first reported in Evidence Brief 2026-11-27",
       "screenshots": []
     },
     {
@@ -8507,7 +8507,7 @@
         ],
         "reason": "FDR sign-up app (start.freedomfinancialnetwork.com) — rolled up to the FDR brand"
       },
-      "verificationNote": "To verify — first reported in Evidence Brief 2026-12-18",
+      "verificationNote": "To verify — first reported in Evidence Brief 2026-12-04",
       "screenshots": []
     },
     {
@@ -8705,7 +8705,7 @@
         ],
         "reason": "Affiliate tracker host (trk.applymyrate.com), off our sites — rolled up to the FDR brand"
       },
-      "verificationNote": "To verify — first reported in Evidence Brief 2026-12-18",
+      "verificationNote": "To verify — first reported in Evidence Brief 2026-12-11",
       "screenshots": []
     },
     {
@@ -8739,7 +8739,7 @@
       "confirmations": [],
       "verification": "to_verify",
       "flags": {},
-      "verificationNote": "To verify — first reported in Evidence Brief 2026-12-18",
+      "verificationNote": "To verify — first reported in Evidence Brief 2026-12-11",
       "match": {
         "kind": "site-wide",
         "nodes": [
@@ -8809,7 +8809,7 @@
       "title": "Search Console and measurement caveats for all three brands: December core update dated Dec 2, Dec 8–9 spam update, Dec 5 branded-query change; no access",
       "brand": "fdr",
       "urls": [],
-      "owner": "Public + Dashboard",
+      "owner": "Public",
       "status": "open",
       "statusText": "UNVERIFIED · no Search Console access for our brands",
       "firstSeen": "2026-12-11",
@@ -8876,7 +8876,7 @@
       "confirmations": [],
       "verification": "to_verify",
       "flags": {},
-      "verificationNote": "To verify — first reported in Evidence Brief 2026-12-18",
+      "verificationNote": "To verify — first reported in Evidence Brief 2026-12-11",
       "match": {
         "kind": "page",
         "nodes": [
