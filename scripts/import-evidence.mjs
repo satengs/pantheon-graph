@@ -128,7 +128,8 @@ function hasSpine(md) {
 function isSpineHeader(l) {
   if (!l.trim().startsWith("|")) return false;
   const c = splitRow(l).map((x) => x.toLowerCase());
-  return c[0] === "#" && c.some((x) => x.startsWith("status")) && c.some((x) => x.startsWith("point"));
+  // Dec 18 2026 daily brief renamed the claim column to "Claim, evidence & implication".
+  return c[0] === "#" && c.some((x) => x.startsWith("status")) && c.some((x) => x.startsWith("point") || x.startsWith("claim"));
 }
 
 /** Parse every spine table in a brief. Columns are looked up by name so a weekly
@@ -140,7 +141,7 @@ export function parseSpine(md) {
     if (!isSpineHeader(lines[i])) continue;
     const head = splitRow(lines[i]).map((x) => x.toLowerCase());
     const col = (re) => head.findIndex((h) => re.test(h));
-    const ix = { id: 0, status: col(/^status/), tag: col(/^(tag|owner|team)/), point: col(/^point/), sev: col(/^(severity|priority|sev)\b/) };
+    const ix = { id: 0, status: col(/^status/), tag: col(/^(tag|owner|team)/) >= 0 ? col(/^(tag|owner|team)/) : col(/owner/), point: col(/^point/) >= 0 ? col(/^point/) : col(/^claim/), sev: col(/^(severity|priority|sev)\b/) };
     for (i += 2; i < lines.length && lines[i].trim().startsWith("|"); i++) {
       const c = splitRow(lines[i]);
       if (c.length < head.length - 1) continue;
@@ -704,7 +705,7 @@ export function markNewRowsToVerify(items, asOf, since = TO_VERIFY_SINCE) {
     if (!born || (born !== asOf && born < since)) continue;
     if (it.verification === "confirmed" || it.verification === "unverified") continue;
     it.verification = "to_verify";
-    it.verificationNote = it.verificationNote ?? `To verify — first reported in Evidence Brief ${asOf}`;
+    it.verificationNote = it.verificationNote ?? `To verify — first reported in Evidence Brief ${born}`;
     if (it.verification !== "confirmed") {
       it.severity = "unrated";
       it.severityBasis = it.severityBasis && /P0|impact/i.test(it.severityBasis)

@@ -1,0 +1,17 @@
+{
+  "asOf": "2026-12-18",
+  "note": "Dec 18 Evidence Brief rows 225–240. Dedupe into existing ids with last-seen and refs only; all wording lives in evidence-overrides.json. New row: 231 (achieve.com/debt-relief-definition 404). Rows 235, 237, 238 and 240 are context and not in the 14-item list. Row 236 is context; its /fees/ 404 fact is item 11, folded into D5 through row 239.",
+  "merges": [
+    { "fromRow": "225", "into": ["E218"], "refsOnly": true },
+    { "fromRow": "226", "into": ["E218"], "refsOnly": true },
+    { "fromRow": "227", "into": ["E218"], "refsOnly": true },
+    { "fromRow": "228", "into": ["E135"], "refsOnly": true },
+    { "fromRow": "229", "into": ["E194"], "also": ["E135"], "refsOnly": true },
+    { "fromRow": "230", "into": ["E214"], "refsOnly": true },
+    { "fromRow": "232", "into": ["E210"], "also": ["E212"], "refsOnly": true },
+    { "fromRow": "233", "into": ["E211"], "refsOnly": true },
+    { "fromRow": "234", "into": ["E133", "E195", "E197"], "also": ["E219"], "refsOnly": true },
+    { "fromRow": "239", "into": ["E2", "E21", "E152", "E20", "E113", "E85", "D5", "E218"], "refsOnly": true }
+  ],
+  "skipRows": ["235", "236", "237", "238", "240"]
+}
