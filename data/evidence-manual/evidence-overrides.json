@@ -478,7 +478,7 @@
       "statusText": "UNVERIFIED · no Search Console access for our brands",
       "title": "Search Console and measurement caveats for all three brands: December core update finished Dec 18, Cloudflare insights rollout Jan 15, 2027; no access",
       "why": "Google ran a December spam update Dec 8–9 (about 28 hours, not preannounced); the December core update has not started (status dashboard, Dec 11). Search Console changed branded-query classification from Dec 5; the standing read (non-branded Nov 25–Dec 1 vs Nov 3–9, Oct 20–26 check) is before Dec 5 on both sides, so it stays valid, but splits should not be compared across Dec 5; use totals. Bots reportedly inflate Search Console clicks since about Oct 31 (one vendor, directional); that overlaps both windows, so cross-check against GA/BigQuery sessions. Search Console AI data is now in the API (Dec 9) and in GA (Dec 10). Access is still missing, so all of this is unverified for our brands.",
-      "fix": "Grant Search Console and Cloudflare access and audit before Jan 15; provide a PSI key; run the Nov 25–Dec 1 locked read with a GA/BigQuery session cross-check.",
+      "fix": "Grant Search Console and Cloudflare access and audit before Jan 15; provide a PSI key; run the Nov 25–Dec 1 locked read with a GA/BigQuery session cross-check. Evaluate GA transaction-ID deduplication.",
       "severity": "unrated",
       "urls": [],
       "match": {
@@ -659,7 +659,7 @@
       "owner": "Apply + Public"
     },
     "E82": {
-      "owner": "Public",
+      "owner": "Public + Enroll + Compliance",
       "whySuffix": "Evidence Brief 2026-12-25: the bills.com Dec 1 review pages /reviews/debt/beyond-finance-review and /reviews/debt/americor-debt-relief-review route cleanly (200, no 404 hops), but their served CTA links pass a literal visit_id=undefined into consultation.bills.com (Funnel Fix Dec 24). Whether client-side scripts replace visit_id=undefined before the click is unverified, so consult attribution could break if it is not replaced.",
       "statusText": "UPDATED · to verify · review CTA visit_id=undefined",
       "fix": "Compliance first (affiliation + rating markup), then SEO sitemap/breadcrumb/ISO dates. Verify the client-side replacement and fix the server-rendered visit_id parameter if it is still literal on click.",
