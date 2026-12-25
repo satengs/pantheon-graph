@@ -47,6 +47,11 @@ describe("guard: evidence text quality", () => {
     expect(bad).toEqual([]);
   });
 
+  test("severityBasis shows no raw markdown asterisks", () => {
+    const rows = JSON.parse(readFileSync("public/data/evidence.json", "utf8")).items as { id: string; severityBasis?: string }[];
+    expect(rows.filter((r) => /\*\*/.test(r.severityBasis ?? "")).map((r) => r.id)).toEqual([]);
+  });
+
   test("D5 why carries its Dec 11 paragraph once", () => {
     const d5 = doc.items.find((r) => r.id === "D5")!;
     const hits = (d5.why ?? "").split("Evidence Brief 2026-12-11: FDR /fees/ is still 404").length - 1;
