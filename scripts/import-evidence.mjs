@@ -877,6 +877,9 @@ export function sanitizeUiText(items, replacements) {
     for (const f of UI_TEXT_FIELDS) {
       if (typeof it[f] === "string") it[f] = leadInSentenceFlags(applyReplacements(it[f], ov));
     }
+    // Brief status cells can carry markdown bold (e.g. "**NEW (P0)**"); the Severity line
+    // renders severityBasis as plain text, so drop the asterisks there.
+    if (typeof it.severityBasis === "string") it.severityBasis = it.severityBasis.replace(/\*\*/g, "");
     if (Array.isArray(it.refs)) it.refs = it.refs.map((r) => applyReplacements(r, ov));
   }
 }
