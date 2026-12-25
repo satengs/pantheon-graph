@@ -1091,7 +1091,9 @@ function main() {
     const status = statusFrom(latest);
     const fixedAt = status === "fixed" ? s.statuses.find((x) => statusFrom(x.status) === "fixed")?.date : null;
     const dayTxt = /\bday (\d+)\b/i.exec(s.point);
-    const days = dayTxt ? Number(dayTxt[1]) : daysBetween(s.first, fixedAt ?? asOf);
+    // A "day N" in the text can be another defect's age (Dec 25 row 252 cites "D2 (day 78)").
+    // A row first seen in the latest brief has been open 0 days.
+    const days = dayTxt && s.first !== asOf ? Number(dayTxt[1]) : daysBetween(s.first, fixedAt ?? asOf);
     const brand0 = brandFrom(s.tag, s.point, []);
     const urls = urlsFrom(s.point, brand0);
     const brand = brandFrom(s.tag, s.point, urls);
