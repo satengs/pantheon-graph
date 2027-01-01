@@ -848,6 +848,13 @@ export function applyOverrides(items, ov = loadOverrides()) {
       it.why = `${base}${sep}${spec.whySuffix}`;
     }
     if (typeof spec.scope === "string") it.scope = spec.scope;
+    // A row the latest brief discusses without a spine row of its own (carried items,
+    // or a finding that shares another row) can record that brief as its lastSeen.
+    if (typeof spec.lastSeen === "string" && (!it.lastSeen || spec.lastSeen > it.lastSeen)) {
+      it.lastSeen = spec.lastSeen;
+      if (it.firstSeen) it.daysOpen = daysBetween(it.firstSeen, it.lastSeen);
+      appendRef(it, `Evidence Brief ${spec.lastSeen}`);
+    }
     // Funnel-confirmed severity stands unless an override records it explicitly
     // (e.g. E133 stays High; the brief P0 is kept as severityBasis).
     // Brief P0s stay notes: allow an explicit unrated override so a status-cell P0
@@ -1096,7 +1103,11 @@ function main() {
     const dayTxt = /\bday (\d+)\b/i.exec(s.point);
     // A "day N" in the text can be another defect's age (Dec 25 row 252 cites "D2 (day 78)").
     // A row first seen in the latest brief has been open 0 days.
-    const days = dayTxt && s.first !== asOf ? Number(dayTxt[1]) : daysBetween(s.first, fixedAt ?? asOf);
+    // ...and a row seen in only one brief cannot have been open longer than the days
+    // since that brief, so a foreign "day N" (E252, D2 day 78) is ignored after asOf moves on.
+    const ownDays = daysBetween(s.first, fixedAt ?? asOf);
+    const foreignDay = !!dayTxt && s.first === s.last && status !== "fixed" && Number(dayTxt[1]) > ownDays;
+    const days = dayTxt && s.first !== asOf && !foreignDay ? Number(dayTxt[1]) : ownDays;
     const brand0 = brandFrom(s.tag, s.point, []);
     const urls = urlsFrom(s.point, brand0);
     const brand = brandFrom(s.tag, s.point, urls);

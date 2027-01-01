@@ -261,7 +261,8 @@
       }
     },
     "E21": {
-      "owner": "Apply"
+      "owner": "Apply",
+      "whySuffix": "Evidence Brief 2027-01-01: the Valpak /apply 301 still lands on the apply host (test) with direct-mail UTMs (week 10)."
     },
     "E123": {
       "owner": "Public"
@@ -278,8 +279,8 @@
     "E135": {
       "owner": "Loans + Compliance",
       "brand": "achieve",
-      "statusText": "CONFIRMED · week-2 post-Fed paid-vs-page rate gap (Dec 24–25)",
-      "title": "/heloc and /home-equity-loan show 6.10% only (Dec 9–25); paid creatives still show 5.75%, 5.5% and 6.24% in week 2 after the Fed hike (last shown Dec 21–22)",
+      "statusText": "STILL OPEN · week 3 post-Fed rate gap; Meta rate ads gone from Ad Library, not called closed",
+      "title": "/heloc and /home-equity-loan show 6.10% only (Dec 9–31); Meta rate ads are gone from the Ad Library and Google rate ads were last shown Dec 22–23; serving after that unverified",
       "fix": "Lock one dated HELOC rate and sync all creatives. Confirm paid click routing for /fast/heloc-loans and separate the direct-mail-only offer-code flow if needed. Rate claims flagged for Compliance review, not a violation.",
       "urls": [
         "https://www.achieve.com/heloc",
@@ -287,13 +288,13 @@
         "https://www.achieve.com/fast/heloc-loans",
         "https://www.achieve.com/"
       ],
-      "whySuffix": "Evidence Brief 2026-12-11: the on-site rate conflict is closed. Ads Watch (Dec 9, 12/12) and Funnel Fix (Dec 10, 47 samples, plain and cache-busted) found /heloc and /home-equity-loan at 6.10% only, and the Evidence Brief re-check (Dec 11) agrees. The page still alternates two hero wordings, but both say 6.10%, so \"two hero versions\" is retired as a rate conflict. The gap is now paid only: Meta 1457628736343949 and 1440126634246833 (5.75%), Meta 1445904700237273 (5.5%), Google CR10681740972624183297 (\"as low as 5.75% APR\") and CR07865769484890406913 (\"6.24% APR Home Equity Loans\", display /fast/heloc-loans). The 5.75% and 6.24% Google ads were last shown Dec 9. Whether they changed after the Fed decision is unverified: a Dec 9 last-shown date cannot separate before from after the announcement. /fast/heloc-loans served a noindex shell with 0 rates; there was no rendered check yet as of Dec 11. Paid rate differs from page rate; flagged for Compliance review, not a violation. Evidence Brief 2026-12-18: the post-Fed paid-vs-page rate gap is confirmed. /heloc and /home-equity-loan show 6.10% only (24/24 samples, Funnel Fix Dec 17; live re-check Dec 18), while Google CR10681740972624183297, CR11989378237298900993 and CR17912780115834568705 (5.75%, last shown Dec 16), Google CR07865769484890406913 (6.24%, Dec 15) and Meta 1457628736343949, 1440126634246833 (5.75%) and 1445904700237273 (5.5%) remain unchanged and serving. Bankrate's HELOC average rose to 8.00% on Dec 16. This is flagged for Compliance review, not a violation. Separately, the rendered /fast/heloc-loans, the display path of the 6.24% Google ad, redirects client-side to a direct-mail page that asks for a 9-digit offer code (Funnel Fix Dec 17; seen Dec 17 and Dec 18). Whether paid clicks land on that offer-code wall is unverified. Evidence Brief 2026-12-25: the post-Fed paid-vs-page rate gap holds into week 2. /heloc and /home-equity-loan show 6.10% only (40/40 samples, Funnel Fix Dec 24; 200 live re-check Dec 25), while Google CR10681740972624183297, CR11989378237298900993 and CR17912780115834568705 (5.75%, last shown Dec 21–22), Google CR07865769484890406913 (6.24%, Dec 21) and Meta 1457628736343949, 1440126634246833 (5.75%) and 1445904700237273 (5.5%) remain Active. Bankrate's HELOC average climbed to 8.03% on Dec 23. This is flagged for Compliance review, not a violation."
+      "whySuffix": "Evidence Brief 2026-12-11: the on-site rate conflict is closed. Ads Watch (Dec 9, 12/12) and Funnel Fix (Dec 10, 47 samples, plain and cache-busted) found /heloc and /home-equity-loan at 6.10% only, and the Evidence Brief re-check (Dec 11) agrees. The page still alternates two hero wordings, but both say 6.10%, so \"two hero versions\" is retired as a rate conflict. The gap is now paid only: Meta 1457628736343949 and 1440126634246833 (5.75%), Meta 1445904700237273 (5.5%), Google CR10681740972624183297 (\"as low as 5.75% APR\") and CR07865769484890406913 (\"6.24% APR Home Equity Loans\", display /fast/heloc-loans). The 5.75% and 6.24% Google ads were last shown Dec 9. Whether they changed after the Fed decision is unverified: a Dec 9 last-shown date cannot separate before from after the announcement. /fast/heloc-loans served a noindex shell with 0 rates; there was no rendered check yet as of Dec 11. Paid rate differs from page rate; flagged for Compliance review, not a violation. Evidence Brief 2026-12-18: the post-Fed paid-vs-page rate gap is confirmed. /heloc and /home-equity-loan show 6.10% only (24/24 samples, Funnel Fix Dec 17; live re-check Dec 18), while Google CR10681740972624183297, CR11989378237298900993 and CR17912780115834568705 (5.75%, last shown Dec 16), Google CR07865769484890406913 (6.24%, Dec 15) and Meta 1457628736343949, 1440126634246833 (5.75%) and 1445904700237273 (5.5%) remain unchanged and serving. Bankrate's HELOC average rose to 8.00% on Dec 16. This is flagged for Compliance review, not a violation. Separately, the rendered /fast/heloc-loans, the display path of the 6.24% Google ad, redirects client-side to a direct-mail page that asks for a 9-digit offer code (Funnel Fix Dec 17; seen Dec 17 and Dec 18). Whether paid clicks land on that offer-code wall is unverified. Evidence Brief 2026-12-25: the post-Fed paid-vs-page rate gap holds into week 2. /heloc and /home-equity-loan show 6.10% only (40/40 samples, Funnel Fix Dec 24; 200 live re-check Dec 25), while Google CR10681740972624183297, CR11989378237298900993 and CR17912780115834568705 (5.75%, last shown Dec 21–22), Google CR07865769484890406913 (6.24%, Dec 21) and Meta 1457628736343949, 1440126634246833 (5.75%) and 1445904700237273 (5.5%) remain Active. Bankrate's HELOC average climbed to 8.03% on Dec 23. This is flagged for Compliance review, not a violation. Evidence Brief 2027-01-01: week 3 of the post-Fed rate gap. The 5.5%, 5.75% and \"debt resolution\" Meta ads now show \"not in the Ad Library\" and the Achieve page shows 0 active ads; why they left is unverified. The Google rate ads (5.75% and 6.24%) were last shown Dec 22–23, and whether they served after that is unverified (Ads Watch Dec 30). Pages stay 6.10% only (Funnel Fix Dec 31). Bankrate's average HELOC is 8.03% (Dec 23; no Dec 30 value found). The gap is not called closed. The three sources disagree, which is flagged for Compliance review, not a violation."
     },
     "E194": {
       "owner": "Loans + Compliance",
       "brand": "achieve",
-      "statusText": "404 on all six display paths (Dec 9–25) · click landing unverified",
-      "title": "Six Achieve display paths return 404 + noindex (Dec 9–25); ads served Dec 18–22; click landing unverified",
+      "statusText": "CONFIRMED · week 3 · 404 on display paths · click landing unverified",
+      "title": "Six Achieve display paths return 404 + noindex (Dec 9 – Jan 1); ads ran Dec 29 on 404 display paths; click landing unverified",
       "why": "All six Achieve display paths return 404 + noindex: /fixed-rate/heloc-loans, /fixed-rate/personal-loans, /cosign/personal-loans, /debt-consol/personal-loans, /personal/loans and /heloc/calculator (Ads Watch Dec 9; Funnel Fix Dec 10; Evidence Brief re-check Dec 11). The HELOC '5 days' ad CR12212506590099537921 ('HELOC App-To-Funding In As Little As 5 Days') was still running Dec 2, its shown address returned 404 on Dec 3, and it was last shown Dec 9. CR02001577097784459265, CR12292956206636466177 and CR16773633765346902017 also show /fixed-rate/heloc-loans. These are display paths: click landing is unverified (no ad click-through; only the display URL is visible, not the click-through final URL).",
       "fix": "Restore or redirect the paths, or pause the ads; confirm the final click URLs and review the speed wording.",
       "verification": "unverified",
@@ -308,7 +309,7 @@
         "https://www.achieve.com/heloc/calculator"
       ],
       "severityBasis": "Evidence Brief Dec 11 notes P1 (room lock Dec 9–10; P0 on Dec 4). A note, not a rating: click landing is unverified",
-      "whySuffix": "Evidence Brief 2026-12-18: all six display paths still return 404 + noindex (Funnel Fix Dec 17; live re-check Dec 18). The HELOC '5 days' creative CR12212506590099537921 and personal-loan ads were still serving Dec 16–17. Bankrate's Dec 13 refresh cites \"as little as ten business days\" against the paid \"5 days\". Final click URLs stay unverified. The speed gap is flagged for Compliance review, not a violation. Evidence Brief 2026-12-25: all six display paths still return 404 + noindex (Funnel Fix Dec 24; live re-check Dec 25) while ads served Dec 18–22. The final click URLs are still unverified. The \"5 days\" vs Bankrate \"ten business days\" speed gap holds and is flagged for Compliance review, not a violation."
+      "whySuffix": "Evidence Brief 2026-12-18: all six display paths still return 404 + noindex (Funnel Fix Dec 17; live re-check Dec 18). The HELOC '5 days' creative CR12212506590099537921 and personal-loan ads were still serving Dec 16–17. Bankrate's Dec 13 refresh cites \"as little as ten business days\" against the paid \"5 days\". Final click URLs stay unverified. The speed gap is flagged for Compliance review, not a violation. Evidence Brief 2026-12-25: all six display paths still return 404 + noindex (Funnel Fix Dec 24; live re-check Dec 25) while ads served Dec 18–22. The final click URLs are still unverified. The \"5 days\" vs Bankrate \"ten business days\" speed gap holds and is flagged for Compliance review, not a violation. Evidence Brief 2027-01-01: three Achieve ads ran Dec 29 on display addresses that return 404 (Ads Watch Dec 30), and /fixed-rate/heloc-loans still returns 404 + noindex (live re-check Jan 1). All six display paths were still 404 on Dec 31 (Funnel Fix Dec 31). The final click URLs remain unverified."
     },
     "E195": {
       "owner": "Apply",
@@ -385,7 +386,7 @@
     "D2": {
       "owner": "Public + Compliance",
       "statusText": "STILL OPEN · FAQ wording vs schema (Dec 11)",
-      "whySuffix": "Evidence Brief 2026-12-11 (D2, still open): the FDR home FAQ now says \"debt settlement program\" while its FAQPage schema says \"debt relief program\"; the schema went from 9 to 5 questions (login and consolidation-loan questions dropped). Wording alignment is a Compliance call: flagged for Compliance review, not a violation."
+      "whySuffix": "Evidence Brief 2026-12-11 (D2, still open): the FDR home FAQ now says \"debt settlement program\" while its FAQPage schema says \"debt relief program\"; the schema went from 9 to 5 questions (login and consolidation-loan questions dropped). Wording alignment is a Compliance call: flagged for Compliance review, not a violation. Evidence Brief 2027-01-01: FDR, Achieve and bills.com returned Cloudflare 403 to the collector, so D1–D6 (day 85) and D7 (day 64) are carried open and unverified this week."
     },
     "D8": {
       "owner": "Public",
@@ -400,13 +401,14 @@
       "fix": "Restore /fees/ or redirect it to /faq/, and resolve /vs/accredited-debt-relief/."
     },
     "E20": {
-      "whySuffix": "Evidence Brief 2026-12-11: my.freedomdebtrelief.com still returns 522 (Funnel Fix Dec 10; Evidence Brief Dec 11). Evidence Brief 2026-12-18: my.freedomdebtrelief.com still times out or returns 522 (Dec 17 and Dec 18, 8th week). Evidence Brief 2026-12-25: my.freedomdebtrelief.com still times out or returns 522 (Funnel Fix Dec 24; live re-check Dec 25, 9th week)."
+      "whySuffix": "Evidence Brief 2026-12-11: my.freedomdebtrelief.com still returns 522 (Funnel Fix Dec 10; Evidence Brief Dec 11). Evidence Brief 2026-12-18: my.freedomdebtrelief.com still times out or returns 522 (Dec 17 and Dec 18, 8th week). Evidence Brief 2026-12-25: my.freedomdebtrelief.com still times out or returns 522 (Funnel Fix Dec 24; live re-check Dec 25, 9th week). Evidence Brief 2027-01-01: my.freedomdebtrelief.com is still unreachable (timeout), with no 522 recorded this week (live re-check Jan 1, week 10).",
+      "title": "my.freedomdebtrelief.com unreachable (timeout; no 522 recorded Jan 1; earlier checks returned 522)"
     },
     "E113": {
-      "whySuffix": "Evidence Brief 2026-12-11: FDR /dashboard 301 → /login → FDR home, and /login 307 → home (Funnel Fix Dec 10; Evidence Brief Dec 11). Evidence Brief 2026-12-18: FDR /login still returns 307 to the FDR home (Dec 17 and Dec 18, 8th week). Evidence Brief 2026-12-25: FDR /login still redirects to the FDR home (Funnel Fix Dec 24; live re-check Dec 25, 9th week)."
+      "whySuffix": "Evidence Brief 2026-12-11: FDR /dashboard 301 → /login → FDR home, and /login 307 → home (Funnel Fix Dec 10; Evidence Brief Dec 11). Evidence Brief 2026-12-18: FDR /login still returns 307 to the FDR home (Dec 17 and Dec 18, 8th week). Evidence Brief 2026-12-25: FDR /login still redirects to the FDR home (Funnel Fix Dec 24; live re-check Dec 25, 9th week). Evidence Brief 2027-01-01: FDR /login still returns 307 to the homepage (live re-check Jan 1, week 10)."
     },
     "E85": {
-      "whySuffix": "Evidence Brief 2026-12-11: achieve.com/dashboard loops through Auth0 (50+ redirects) for a cookieless client only; with cookies it reaches the login page, so this is not confirmed as what real users hit. Evidence Brief 2026-12-18: the Achieve /dashboard Auth0 loop of 50+ hops still affects cookieless clients only and is not confirmed for real users. Evidence Brief 2026-12-25: the Achieve /dashboard Auth0 loop remains limited to cookieless clients only.",
+      "whySuffix": "Evidence Brief 2026-12-11: achieve.com/dashboard loops through Auth0 (50+ redirects) for a cookieless client only; with cookies it reaches the login page, so this is not confirmed as what real users hit. Evidence Brief 2026-12-18: the Achieve /dashboard Auth0 loop of 50+ hops still affects cookieless clients only and is not confirmed for real users. Evidence Brief 2026-12-25: the Achieve /dashboard Auth0 loop remains limited to cookieless clients only. Evidence Brief 2027-01-01: the Achieve /dashboard Auth0 loop was seen only for cookieless clients; cookied users stay unverified.",
       "owner": "Login"
     },
     "E210": {
@@ -420,7 +422,8 @@
       "urls": [
         "https://apply.freedomdebtrelief.com/fb"
       ],
-      "whySuffix": "Evidence Brief 2026-12-18: the Dec 4 Meta batch (1165738526381605, 4543784642602341; all 28 active cards) still links to test + noindex /fb, which omits the ad claims; card 2193598464570687 is unverified. A browser check saw the Meta pixel fire PageView only on load, with no saved network log, so a later or server-side Lead is unverified. The browser reused the same leadId across /fb and /espanol. Policy wording vs live creatives is flagged for Compliance review, not a violation. Whether lead tracking matches funded leads is unverified. Evidence Brief 2026-12-25: FDR Meta expanded by 14 active ads launched Dec 7–22, including the Dec 22 carousel 1024158703650928, and together with the Dec 4 batch they still land on test + noindex /fb, which omits the key ad claims (Funnel Fix Dec 24; live re-check Dec 25). A saved network log confirms that Meta Pixel 219272468277337 fires PageView twice and no Lead on load; a post-load Lead, server-side CAPI and leadId counting stay unverified. The policy wording vs the live creatives is flagged for Compliance review, not a violation. Whether lead tracking matches funded leads remains unverified."
+      "whySuffix": "Evidence Brief 2026-12-18: the Dec 4 Meta batch (1165738526381605, 4543784642602341; all 28 active cards) still links to test + noindex /fb, which omits the ad claims; card 2193598464570687 is unverified. A browser check saw the Meta pixel fire PageView only on load, with no saved network log, so a later or server-side Lead is unverified. The browser reused the same leadId across /fb and /espanol. Policy wording vs live creatives is flagged for Compliance review, not a violation. Whether lead tracking matches funded leads is unverified. Evidence Brief 2026-12-25: FDR Meta expanded by 14 active ads launched Dec 7–22, including the Dec 22 carousel 1024158703650928, and together with the Dec 4 batch they still land on test + noindex /fb, which omits the key ad claims (Funnel Fix Dec 24; live re-check Dec 25). A saved network log confirms that Meta Pixel 219272468277337 fires PageView twice and no Lead on load; a post-load Lead, server-side CAPI and leadId counting stay unverified. The policy wording vs the live creatives is flagged for Compliance review, not a violation. Whether lead tracking matches funded leads remains unverified. Evidence Brief 2027-01-01: /fb is still 200 + noindex + test (live re-check Jan 1), with double PageView and zero Lead on load; a post-load Lead and CAPI remain unverified. Three new Dodo co-brand Meta ads land on /fb (see E267). Fresh sessions showed no leadId in the URL on /fb or /espanol, so the leadId origin and carry-over stay unverified.",
+      "lastSeen": "2027-01-01"
     },
     "E211": {
       "owner": "Apply",
@@ -453,7 +456,8 @@
       "urls": [
         "https://apply.freedomdebtrelief.com/espanol"
       ],
-      "whySuffix": "Evidence Brief 2026-12-18: /espanol is still test + noindex and reused the same leadId as /fb in the browser. Server vs client minting and the carry-over stay unverified, and the translation was not re-checked this week. Evidence Brief 2026-12-25: /espanol is still test + noindex. The browser render confirms that all 3 value bullets, the primary CTA (\"Get a Free Estimate Now\"), the footer links and the cookie banner are in English, and the disclaimer shows a stale \"© 2025\" copyright (Funnel Fix Dec 24). The visit reused the same leadId as /fb; server vs client minting and the carry-over stay unverified."
+      "whySuffix": "Evidence Brief 2026-12-18: /espanol is still test + noindex and reused the same leadId as /fb in the browser. Server vs client minting and the carry-over stay unverified, and the translation was not re-checked this week. Evidence Brief 2026-12-25: /espanol is still test + noindex. The browser render confirms that all 3 value bullets, the primary CTA (\"Get a Free Estimate Now\"), the footer links and the cookie banner are in English, and the disclaimer shows a stale \"© 2025\" copyright (Funnel Fix Dec 24). The visit reused the same leadId as /fb; server vs client minting and the carry-over stay unverified. Evidence Brief 2027-01-01: /espanol still shows an English CTA and English bullets (Funnel Fix Dec 31). Fresh sessions showed no leadId in the URL on /fb or /espanol, so the leadId origin and carry-over stay unverified.",
+      "lastSeen": "2027-01-01"
     },
     "E214": {
       "owner": "Public + Loans",
@@ -491,12 +495,12 @@
         "reason": "Shared across FDR, Achieve and Bills; counted once at the parent"
       },
       "scope": "Shared across FDR, Achieve and Bills; counted once at the parent",
-      "whySuffix": "Evidence Brief 2026-12-18: on Dec 16, Google disclosed that the December 2026 core update actually started Dec 2 (running up to about 3 weeks), overlapping the Dec 5 branded-classifier change and the Dec 8–9 spam update, so December splits are triple-confounded. Google also preannounced a January 2027 core update focused on freshness. Google Search now forces sign-in after 30 results, and CrUX/PSI is blocked by a 429 quota for a second week. The Nov 25–Dec 1 locked read remains the only clean window once Search Console access and a GA session cross-check land. Evidence Brief 2026-12-25: the December 2026 core update finished Dec 18 (16 days from Dec 2), so Dec 19–25 is a settle-in period in Christmas week, right before the January 2027 freshness core update. Cloudflare rolls out \"Share site and page insights\" to 100% of sites on Jan 15, 2027; the current setting is unverified. CrUX/PSI is blocked by a 429 quota for a third week, and there is still no Search Console or Cloudflare access. December splits stay unusable, and the Jan 15 Cloudflare deadline is approaching."
+      "whySuffix": "Evidence Brief 2026-12-18: on Dec 16, Google disclosed that the December 2026 core update actually started Dec 2 (running up to about 3 weeks), overlapping the Dec 5 branded-classifier change and the Dec 8–9 spam update, so December splits are triple-confounded. Google also preannounced a January 2027 core update focused on freshness. Google Search now forces sign-in after 30 results, and CrUX/PSI is blocked by a 429 quota for a second week. The Nov 25–Dec 1 locked read remains the only clean window once Search Console access and a GA session cross-check land. Evidence Brief 2026-12-25: the December 2026 core update finished Dec 18 (16 days from Dec 2), so Dec 19–25 is a settle-in period in Christmas week, right before the January 2027 freshness core update. Cloudflare rolls out \"Share site and page insights\" to 100% of sites on Jan 15, 2027; the current setting is unverified. CrUX/PSI is blocked by a 429 quota for a third week, and there is still no Search Console or Cloudflare access. December splits stay unusable, and the Jan 15 Cloudflare deadline is approaching. Evidence Brief 2027-01-01: the Google January 2027 core update has not launched as of Jan 1; the Search Status Dashboard still shows only the preannouncement. The Cloudflare AI discovery rollout to 100% of sites on Jan 15, 2027 is 14 days away; current settings and verified-bot counts stay unverified without Cloudflare access. CrUX/PSI returned 429 for a fourth week. Nov 25–Dec 1 stays the locked clean baseline, pending Search Console access and the GA session cross-check."
     },
     "E219": {
       "owner": "Loans + Public + Compliance",
       "brand": "achieve",
-      "statusText": "CONFIRMED · to verify · Resolution copy resumed Dec 22",
+      "statusText": "CONFIRMED · to verify · Resolution Products served Dec 29",
       "title": "Achieve ads use settlement-style wording (\"Resolution Products\", \"debt resolution\") while achieve.com/debt-relief still 301s to the FDR home",
       "why": "Google CR15204310087561641985 \"Achieve™ Resolution Products – 1 Low Monthly Program Payment\" (display achieve.com/, last shown Dec 9), CR00746919534606155777 \"Resolution – Reduce Debt\" (display /cosign/personal-loans, a 404 path) and Meta 2107185343271361 \"Loans & debt resolution\". \"debt resolution\" appears 4× on achieve.com/ and on the FDR home, so there is a term match; achieve.com/debt-relief still 301s to the FDR home. Settlement-style wording flagged for Compliance review, not a violation. Who owns message match is a PM and Compliance decision.",
       "fix": "PM and Compliance name the message-match owner. Settlement-style wording flagged for Compliance review, not a violation.",
@@ -505,7 +509,7 @@
         "https://www.achieve.com/",
         "https://www.achieve.com/debt-relief"
       ],
-      "whySuffix": "Evidence Brief 2026-12-18: the Achieve \"Resolution Products\" Google ad CR15204310087561641985 (Dec 17) and the Meta ad 2107185343271361 (\"Loans & debt resolution\", Active) are still running, and the message-match owner is still undecided. The cross-brand terminology needs an explicit owner. This is flagged for Compliance review, not a violation. Evidence Brief 2026-12-25: the Achieve \"Resolution – Reduce Debt\" creative CR00746919534606155777, which had paused after Dec 9, resumed serving Dec 22, alongside CR15204310087561641985 (\"Achieve Resolution Products\", Dec 22) and the Active Meta ad 2107185343271361. achieve.com/debt-relief still 301s to the FDR home (Funnel Fix Dec 24). The message-match owner remains undecided. The resumed settlement-style wording is flagged for Compliance review, not a violation."
+      "whySuffix": "Evidence Brief 2026-12-18: the Achieve \"Resolution Products\" Google ad CR15204310087561641985 (Dec 17) and the Meta ad 2107185343271361 (\"Loans & debt resolution\", Active) are still running, and the message-match owner is still undecided. The cross-brand terminology needs an explicit owner. This is flagged for Compliance review, not a violation. Evidence Brief 2026-12-25: the Achieve \"Resolution – Reduce Debt\" creative CR00746919534606155777, which had paused after Dec 9, resumed serving Dec 22, alongside CR15204310087561641985 (\"Achieve Resolution Products\", Dec 22) and the Active Meta ad 2107185343271361. achieve.com/debt-relief still 301s to the FDR home (Funnel Fix Dec 24). The message-match owner remains undecided. The resumed settlement-style wording is flagged for Compliance review, not a violation. Evidence Brief 2027-01-01: \"Achieve™ Resolution Products\" CR15204310087561641985 was still serving Dec 29, and CR00746919534606155777 stays at Dec 22 (Ads Watch Dec 30). The message-match owner is still open. This settlement-style wording is flagged for Compliance review, not a violation."
     },
     "E63": {
       "owner": "Public"
@@ -533,7 +537,7 @@
     },
     "E2": {
       "owner": "Public + Apply",
-      "whySuffix": "Evidence Brief 2026-12-18: the Valpak /apply 301 still lands on the test host with Valpak UTMs (Dec 17 and Dec 18, 8th week). Evidence Brief 2026-12-25: the Valpak /apply 301 still lands on the test host with Valpak UTMs (Funnel Fix Dec 24; live re-check Dec 25, 9th week)."
+      "whySuffix": "Evidence Brief 2026-12-18: the Valpak /apply 301 still lands on the test host with Valpak UTMs (Dec 17 and Dec 18, 8th week). Evidence Brief 2026-12-25: the Valpak /apply 301 still lands on the test host with Valpak UTMs (Funnel Fix Dec 24; live re-check Dec 25, 9th week). Evidence Brief 2027-01-01: the Valpak /apply 301 still lands on the apply host (test) with direct-mail UTMs (week 10). The saved page body overrides the Funnel Fix row that labeled it \"not test\" (Funnel Fix Dec 31)."
     },
     "E3": {
       "owner": "Enroll"
@@ -660,9 +664,9 @@
     },
     "E82": {
       "owner": "Public + Enroll + Compliance",
-      "whySuffix": "Evidence Brief 2026-12-25: the bills.com Dec 1 review pages /reviews/debt/beyond-finance-review and /reviews/debt/americor-debt-relief-review route cleanly (200, no 404 hops), but their served CTA links pass a literal visit_id=undefined into consultation.bills.com (Funnel Fix Dec 24). Whether client-side scripts replace visit_id=undefined before the click is unverified, so consult attribution could break if it is not replaced.",
-      "statusText": "UPDATED · to verify · review CTA visit_id=undefined",
-      "fix": "Compliance first (affiliation + rating markup), then SEO sitemap/breadcrumb/ISO dates. Verify the client-side replacement and fix the server-rendered visit_id parameter if it is still literal on click.",
+      "whySuffix": "Evidence Brief 2026-12-25: the bills.com Dec 1 review pages /reviews/debt/beyond-finance-review and /reviews/debt/americor-debt-relief-review route cleanly (200, no 404 hops), but their served CTA links pass a literal visit_id=undefined into consultation.bills.com (Funnel Fix Dec 24). Whether client-side scripts replace visit_id=undefined before the click is unverified, so consult attribution could break if it is not replaced. Evidence Brief 2027-01-01: in a browser, the Beyond Finance review replaced visit_id=undefined with a real ID before any click (Funnel Fix Dec 31), so that review is closed. The downgrade covers the Beyond Finance review only; the Americor review CTA is untested and stays to verify.",
+      "statusText": "Beyond Finance CTA closed (browser replaces visit_id) · Americor to verify",
+      "fix": "Compliance first (affiliation + rating markup), then SEO sitemap/breadcrumb/ISO dates. Verify the client-side replacement and fix the server-rendered visit_id parameter if it is still literal on click. Test the Americor review CTA.",
       "verification": "to_verify",
       "verificationNote": "To verify — client-side replacement of visit_id=undefined before click is unverified (Evidence Brief 2026-12-25)"
     },
@@ -745,7 +749,8 @@
       "owner": "Public"
     },
     "E152": {
-      "owner": "Public + Apply + Login + Dashboard"
+      "owner": "Public + Apply + Login + Dashboard",
+      "whySuffix": "Evidence Brief 2027-01-01: the Valpak /apply 301 still lands on the apply host (test) with direct-mail UTMs (week 10)."
     },
     "E153": {
       "owner": "Public + Apply + Login + Dashboard"
@@ -764,18 +769,20 @@
       "fix": "Name a redirect owner and 301 the URL to a live debt-relief page.",
       "verification": "confirmed",
       "verificationNote": "Confirmed by Funnel Fix 2026-12-17 (debt-relief-definition 404 + noindex); no impact rating, stays Unrated",
-      "whySuffix": "Evidence Brief 2026-12-25: achieve.com/debt-relief-definition remains 404 + noindex (live re-check Dec 25). LLM Authority's citation index is still on the September snapshot, so the impact has not been re-measured (soft). Credit Consensus Index and LLM Authority Index share one publisher, so they count as one soft source."
+      "whySuffix": "Evidence Brief 2026-12-25: achieve.com/debt-relief-definition remains 404 + noindex (live re-check Dec 25). LLM Authority's citation index is still on the September snapshot, so the impact has not been re-measured (soft). Credit Consensus Index and LLM Authority Index share one publisher, so they count as one soft source. Evidence Brief 2027-01-01: achieve.com/debt-relief-definition is still open (carried, P2 note): it returns 404 + noindex and loses link equity.",
+      "lastSeen": "2027-01-01"
     },
     "E81": {
-      "whySuffix": "Evidence Brief 2026-12-25: the Meta HELOC CTA achieve.com/get-started?section=achieve-hl renders the variant 603 eligibility form (noindex,nofollow), with a 6.10%–15.17% HELOC footer and none of the 5.5%, 5.75% or 6.24% ad rates (Funnel Fix Dec 24). In the same browser session, visiting ?section=achieve-pl or /fast/heloc-loans carried over into section=achieve-hl&variant_id=603; this was seen in one session, so cold-session renders stay unverified. An observed POST /get-started/api/db/analytics 401 stays unverified without a saved network log.",
-      "statusText": "UPDATED · get-started session carry-over and analytics 401 unverified"
+      "whySuffix": "Evidence Brief 2026-12-25: the Meta HELOC CTA achieve.com/get-started?section=achieve-hl renders the variant 603 eligibility form (noindex,nofollow), with a 6.10%–15.17% HELOC footer and none of the 5.5%, 5.75% or 6.24% ad rates (Funnel Fix Dec 24). In the same browser session, visiting ?section=achieve-pl or /fast/heloc-loans carried over into section=achieve-hl&variant_id=603; this was seen in one session, so cold-session renders stay unverified. An observed POST /get-started/api/db/analytics 401 stays unverified without a saved network log. Evidence Brief 2027-01-01: fresh sessions open the separate offer-code and personal-loan variants (/fast/heloc-loans variant 450, achieve-pl variant 606), so the same-session carry-over was not reproduced and that question is closed; the Dec 24 cause stays unexplained. POST /get-started/api/db/analytics returning 401 on the personal-loan page (variant 606) is now confirmed by a saved log (Funnel Fix Dec 31). The effect on reporting is unknown.",
+      "statusText": "CONFIRMED · analytics 401 (saved log) · session carry-over not reproduced, closed",
+      "fix": "Loans + Compliance: one speed figure, HELOC-specific first step, qualify appraisal claim. Fix auth on the analytics call."
     },
     "D6": {
-      "whySuffix": "Evidence Brief 2026-12-25: on /reviews/, the widget reached 53,500 (+415) while the AggregateRating schema stayed at 52,415, a lag of 1,085 (D6, day 78). Remove or label the AggregateRating; this is not a fix to earn stars.",
+      "whySuffix": "Evidence Brief 2026-12-25: on /reviews/, the widget reached 53,500 (+415) while the AggregateRating schema stayed at 52,415, a lag of 1,085 (D6, day 78). Remove or label the AggregateRating; this is not a fix to earn stars. Evidence Brief 2027-01-01: FDR, Achieve and bills.com returned Cloudflare 403 to the collector, so D1–D6 (day 85) and D7 (day 64) are carried open and unverified this week.",
       "statusText": "STILL OPEN · widget 53,500 vs schema 52,415 (day 78)"
     },
     "E105": {
-      "whySuffix": "Evidence Brief 2026-12-25: the /reviews/ widget reached 53,500 (+415) while the AggregateRating schema stayed at 52,415 (see D6)."
+      "whySuffix": "Evidence Brief 2026-12-25: the /reviews/ widget reached 53,500 (+415) while the AggregateRating schema stayed at 52,415 (see D6). Evidence Brief 2027-01-01: FDR returned Cloudflare 403 to the collector, so the review counts are carried open and unverified this week."
     },
     "E248": {
       "owner": "Apply + Compliance",
@@ -784,7 +791,7 @@
         "https://start.freedomfinancialnetwork.com/debt/help"
       ],
       "title": "New FFN Google creative CR05398277092204871681 displays start.freedomfinancialnetwork.com/debt/help, which returns 404 + noindex + test (Dec 24–25); final click URL unverified",
-      "statusText": "NEW · CONFIRMED (Funnel Fix Dec 24) · final click URL unverified",
+      "statusText": "CONFIRMED · week 3 · ad ran Dec 29; still 404 + noindex + test · final click URL unverified",
       "why": "FFN Google creative CR05398277092204871681 (first shown Dec 10; FFN has 957 US creatives, a rounded count, not spend or volume) displays start.freedomfinancialnetwork.com/debt/help (Ads Watch Dec 23). The path returns HTTP 404 + noindex,nofollow and is on APP_ENV test (Funnel Fix Dec 24; live re-check Dec 25). This is a display path only, so the final click URL is unverified. Policy wording vs live creatives is flagged for Compliance review, not a violation. Noted as P0 in the brief; a note, not a rating.",
       "fix": "Restore or redirect /debt/help, or pause the creative; confirm the final click URL and move the FFN landings out of test.",
       "verification": "confirmed",
@@ -796,7 +803,8 @@
           "brand:fdr"
         ],
         "reason": "FDR sign-up app (start.freedomfinancialnetwork.com) — rolled up to the FDR brand"
-      }
+      },
+      "whySuffix": "Evidence Brief 2027-01-01: the FFN ad displaying start.freedomfinancialnetwork.com/debt/help ran Dec 29 (Ads Watch Dec 30), and the path is still 404 + noindex + test (live re-check Jan 1). The final click URL is still unverified. The policy wording versus the live creative is flagged for Compliance review, not a violation."
     },
     "E252": {
       "owner": "Public + Compliance",
@@ -806,7 +814,75 @@
       ],
       "statusText": "NEW · to verify · homepage title and meta changed (D2 day 78)",
       "why": "Compared with Dec 8, the FDR homepage <title> changed to \"Debt Settlement Program | Freedom Debt Relief\" and the meta description followed, while the <h1> (\"DEBT RELIEF THAT WORKS\") and the FAQPage JSON-LD stayed byte-identical to Dec 8 (NDR vs FDR Dec 22). Dropping \"Debt Relief Program\" from the title and meta removes top-weight signals for core \"debt relief\" queries and leaves visible and schema wording misaligned under D2 (day 78). NDR updated its hero headline and kept \"Debt Relief & Consolidation Company\" in its title. Wording alignment is flagged for Compliance review, not a violation.",
-      "fix": "Align the homepage title, meta description, visible copy and FAQPage schema. Wording alignment is flagged for Compliance review, not a violation."
+      "fix": "Align the homepage title, meta description, visible copy and FAQPage schema. Wording alignment is flagged for Compliance review, not a violation.",
+      "whySuffix": "Evidence Brief 2027-01-01: FDR returned Cloudflare 403 to the collector, so whether the homepage title holds or reverts is unchecked."
+    },
+    "E263": {
+      "owner": "Loans + Compliance",
+      "brand": "achieve",
+      "urls": [
+        "https://www.bankrate.com/home-equity/heloc-rates/"
+      ],
+      "statusText": "NEW · CONFIRMED (Funnel Fix Dec 31) · third-party mismatch, not an Achieve page defect",
+      "why": "Bankrate's \"Best HELOC rates\" table (page updated Dec 27) lists Achieve at 5.75% \"as of December 1\", while Bankrate's own linked Achieve review says 6.10%–15.17%, and the table row does not link to achieve.com (Market Scout Dec 28; Funnel Fix Dec 31). No cause is attached. This is a third-party mismatch, not an Achieve page defect, so the correction request goes to Bankrate. It is flagged for Compliance review, not a violation.",
+      "fix": "Ask Bankrate to correct the row.",
+      "verification": "confirmed",
+      "verificationNote": "Confirmed by Funnel Fix 2026-12-31 (Bankrate table lists Achieve at 5.75%); no impact rating, stays Unrated",
+      "severity": "unrated",
+      "match": {
+        "kind": "site-wide",
+        "nodes": [
+          "brand:achieve"
+        ],
+        "reason": "Third-party listing about Achieve (bankrate.com) — rolled up to the Achieve brand"
+      }
+    },
+    "E267": {
+      "owner": "Apply + Compliance",
+      "brand": "fdr",
+      "urls": [
+        "https://apply.freedomdebtrelief.com/fb"
+      ],
+      "match": {
+        "kind": "site-wide",
+        "nodes": [
+          "hub:fdr:apply"
+        ],
+        "reason": "Apply hub landing (apply.freedomdebtrelief.com/fb)"
+      },
+      "statusText": "NEW · CONFIRMED (Funnel Fix Dec 31) · Dodo traffic separation unverified",
+      "why": "Three Dodo co-brand Meta ads (\"thedodo with Freedom Debt Relief\", headline \"$25K+ debt? Beat it!\", started Dec 29) land on apply.freedomdebtrelief.com/fb, which is still 200 + noindex + test (Funnel Fix Dec 31; live re-check Jan 1). /fb shows none of that copy and no $25K+ qualifier. The links carry no partner tag, so whether Dodo traffic can be told apart is unverified. The policy wording vs the live creatives is flagged for Compliance review, not a violation. Noted as P0 in the brief; a note, not a rating.",
+      "fix": "Use a live landing that matches the ads, and tag partner links.",
+      "verification": "confirmed",
+      "verificationNote": "Confirmed by Funnel Fix 2026-12-31 (Dodo co-brand ads land on test/noindex /fb); no impact rating, stays Unrated",
+      "severity": "unrated"
+    },
+    "E270": {
+      "owner": "Public + Compliance",
+      "brand": "fdr",
+      "urls": [
+        "https://bestguide.com/buyersguide/best-debt-relief-companies/"
+      ],
+      "statusText": "NEW · to verify · payment terms and final landing unverified",
+      "why": "BestGuide ranks FDR #3 of 5 with a \"BestGuide Partner\" chip, and BestGuide states that labeled partners are paying partners (Ads Watch Dec 30; Funnel Fix Dec 31). This is an affiliate placement, not neutral proof. Payment terms and the final FDR landing are unverified. Achieve Personal Loans at #4 on the consolidation list is context only.",
+      "fix": "Public + Compliance confirm the placement terms with BestGuide.",
+      "severity": "unrated",
+      "match": {
+        "kind": "site-wide",
+        "nodes": [
+          "brand:fdr"
+        ],
+        "reason": "Third-party placement about FDR (bestguide.com) — rolled up to the FDR brand"
+      }
+    },
+    "EB2701": {
+      "match": {
+        "kind": "site-wide",
+        "nodes": [
+          "brand:fdr"
+        ],
+        "reason": "Third-party placement about FDR (money.com) — rolled up to the FDR brand"
+      }
     }
   }
 }

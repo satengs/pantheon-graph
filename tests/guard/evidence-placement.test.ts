@@ -33,7 +33,7 @@ describe("guard: On graph line matches placement", () => {
 
   test("Apply hub rows, including E210 and E212, read as the Apply hub", () => {
     const hubRows = doc.items.filter((i) => (i.match.nodes ?? []).includes("hub:fdr:apply"));
-    expect(hubRows.length).toBe(13);
+    expect(hubRows.length).toBe(14);
     for (const id of ["E210", "E212"]) expect(hubRows.map((i) => i.id)).toContain(id);
     for (const i of hubRows) expect(onGraphLabel(i)).toBe("site-wide → Apply hub (and the FDR brand roll-up)");
   });
