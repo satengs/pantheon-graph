@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "asOf": "2027-01-01",
+  "source": "evidence-brief",
+  "sourceLabel": "Evidence Brief 2027-01-01",
+  "note": "Item 16 of the Jan 1 Pantheon issue list (Money.com FDR placement disclaimer) comes from the NDR vs FDR pack of Dec 29 and has no spine row, so it is added here as a manual Evidence Brief row.",
+  "items": [
+    {
+      "id": "EB2701",
+      "title": "Money.com FDR placement: program disclaimer absent from the returned HTML (Dec 29); rendered view not checked",
+      "brand": "fdr",
+      "urls": ["https://money.com/best-debt-relief-companies/"],
+      "owner": "Public + Compliance",
+      "status": "open",
+      "statusText": "NEW · to verify · rendered view not checked",
+      "verification": "to_verify",
+      "verificationNote": "To verify — first reported in Evidence Brief 2027-01-01",
+      "severity": "unrated",
+      "severityBasis": "Evidence Brief Jan 1 lists this item as to verify, unrated",
+      "why": "In the returned HTML of Money.com's best debt relief companies page (Dec 29), the FDR program disclaimer was absent from the FDR placement (NDR vs FDR pack, Dec 29). This is a third-party placement, and the rendered view has not been checked, so it stays to verify.",
+      "fix": "Public + Compliance confirm the disclaimer with Money.com.",
+      "firstSeen": "2027-01-01",
+      "lastSeen": "2027-01-01",
+      "refs": ["Evidence Brief 2027-01-01", "NDR vs FDR 2026-12-29"]
+    }
+  ]
+}
